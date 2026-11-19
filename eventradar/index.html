@@ -77,11 +77,11 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>EventRadar — Privacy Policy</h1>
-<p class="meta">Last updated: 6 October 2026</p>
-<p>EventRadar ("the app", "we") shows events near you from a built-in list and keeps the events you save on your device. This policy says exactly what the app does and does not do with your data.</p>
+<p class="meta">Last updated: 19 November 2026</p>
+<p>EventRadar ("the app", "we") shows events from a built-in list of sample events, sorted by distance from you, and keeps the events you save on your device. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
-<li><strong>Your saved events and location never leave your phone.</strong> Saved events and reminders stay in app-private storage on your device; your location is used on the device only and is never stored or sent by the app.</li>
+<li><strong>Your saved events and location never leave your phone.</strong> Saved events and reminders stay in app-private storage on your device; your last known location is kept on your device only, to show distances, and is never sent by the app.</li>
 <li><strong>No account.</strong> No login, no email, no profile.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your content with anyone.</li>
 <li><strong>The app does connect to the internet</strong> — to show ads, and for crash reports, anonymous usage counts and the Google services listed below. Section "What the app sends" lists every one of them.</li>
@@ -91,14 +91,15 @@ footer a{color:var(--accent)}
 <ul>
 <li>The events you save and the reminder time you set for each.</li>
 <li>Your settings.</li>
+<li>Your last known location (latitude and longitude), so the app can still show distances when it cannot get a fresh location. It is replaced each time a new location is read, is never sent anywhere, and is deleted when you uninstall the app.</li>
 </ul>
 <p>This data lives in local, app-private storage. Android's cloud backup is switched off for this app, so it is not copied to your Google account either. Uninstalling the app permanently deletes it. We have no copy and cannot recover it.</p>
 <h2>Device features the app uses</h2>
 <ul>
-<li><strong>Location</strong> (only if you allow it) — read on your device to sort events by distance. The app never stores it and never sends it anywhere.</li>
+<li><strong>Location</strong> (only if you allow it) — read on your device to sort events by distance. Only the last known location is kept, on your device (see above); the app never sends it anywhere.</li>
 </ul>
 <h2>What the app sends</h2>
-<p>The release build declares these permissions: <code>ACCESS_ADSERVICES_AD_ID</code>, <code>ACCESS_ADSERVICES_ATTRIBUTION</code> and <code>ACCESS_ADSERVICES_TOPICS</code> (Android's Privacy Sandbox ad APIs, used by Google AdMob); <code>ACCESS_FINE_LOCATION</code> and <code>ACCESS_COARSE_LOCATION</code> (to sort events by distance, on your device); <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>POST_NOTIFICATIONS</code> (to show the reminders you switch on); <code>RECEIVE_BOOT_COMPLETED</code> (to re-arm your reminders after the phone restarts); <code>SCHEDULE_EXACT_ALARM</code> (declared by the bundled notification library; it schedules alarms on your device and sends nothing); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>com.android.vending.BILLING</code> (merged in by the bundled Google Play Billing library; this release offers no purchase); <code>com.google.android.c2dm.permission.RECEIVE</code> (merged in by the bundled Firebase Cloud Messaging library; see the table); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (used by Firebase Analytics to record which store the app was installed from); <code>com.google.android.gms.permission.AD_ID</code> (advertising ID, used by Google AdMob). Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
+<p>The release build declares these permissions: <code>ACCESS_ADSERVICES_AD_ID</code>, <code>ACCESS_ADSERVICES_ATTRIBUTION</code> and <code>ACCESS_ADSERVICES_TOPICS</code> (Android's Privacy Sandbox ad APIs, used by Google AdMob); <code>ACCESS_FINE_LOCATION</code> and <code>ACCESS_COARSE_LOCATION</code> (to sort events by distance, on your device); <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>POST_NOTIFICATIONS</code> (to show the reminders you switch on); <code>RECEIVE_BOOT_COMPLETED</code> (to re-arm your reminders after the phone restarts); <code>SCHEDULE_EXACT_ALARM</code> ("Alarms &amp; reminders": only if you allow it, your event reminders arrive exactly on time; it schedules alarms on your device and sends nothing); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>com.android.vending.BILLING</code> (merged in by the bundled Google Play Billing library; this release offers no purchase); <code>com.google.android.c2dm.permission.RECEIVE</code> (merged in by the bundled Firebase Cloud Messaging library; see the table); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (used by Firebase Analytics to record which store the app was installed from); <code>com.google.android.gms.permission.AD_ID</code> (advertising ID, used by Google AdMob). Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -133,7 +134,7 @@ footer a{color:var(--accent)}
 <p>Your location and your saved-events list never appear in any of these.</p>
 <p>Crash reports and analytics are processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 <h2>Advertising</h2>
-<p>The app shows <strong>no ads</strong>. An advertising library is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
+<p>The app <strong>shows banner ads</strong> from Google AdMob (Google Mobile Ads SDK). To request, show and measure them, AdMob receives the data listed in the table above, including your device's advertising ID (or Android's Ad Services IDs). You can reset or delete your advertising ID, or opt out of ads personalisation, in your phone's settings (Settings &gt; Privacy &gt; Ads, or Settings &gt; Google &gt; Ads, depending on the device). Your location and your saved events are never given to the ad network.</p>
 <h2>Children</h2>
 <p>EventRadar is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
