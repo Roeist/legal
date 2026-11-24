@@ -77,29 +77,26 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>NeighborHub — Privacy Policy</h1>
-<p class="meta">Last updated: 6 October 2026</p>
-<p>NeighborHub ("the app", "we") is a neighbourhood notice board that, in this version, keeps every post on your own device. Posts, comments and recommendations are not shared with other users. This policy says exactly what the app does and does not do with your data.</p>
+<p class="meta">Last updated: 24 November 2026 (exact Firebase disclosure, phone-to-phone transfer, Firebase Installations, Remote Config, the advertising library named)</p>
+<p>NeighborHub ("the app", "we") is a private notebook for the neighbourhood you live in. You name your neighbourhood yourself and keep notes, comments and a list of local services in it. Nothing you write is shared with other people. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
-<li><strong>Your posts, comments and recommendations never leave your phone.</strong> Everything stays in app-private storage on your device and is never uploaded to us or to anyone else.</li>
+<li><strong>Your notes are never uploaded.</strong> Notes, comments, the services you list and the name you give your neighbourhood are kept in app-private storage on your device and are never uploaded to us or to anyone else. Android's phone-to-phone transfer can copy them to a new phone (see below).</li>
 <li><strong>No account.</strong> No login, no email, no profile.</li>
+<li><strong>No location.</strong> The app does not request or read your location.</li>
+<li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> Never your content. Section "What the app sends" lists every recipient.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your content with anyone.</li>
-<li><strong>The app does connect to the internet</strong> — not for your content: only for crash reports, anonymous usage counts and the Google services listed below. Section "What the app sends" lists every one of them.</li>
 <li><strong>No ads.</strong> The app shows no advertising and does not use the advertising ID.</li>
 </ul>
-<h2>What is stored on your device only</h2>
+<h2>What is stored in the app</h2>
 <ul>
-<li>The posts you write (category, title, text, optional image), your comments and upvotes.</li>
-<li>The local services you recommend (name, category, the contact detail you type).</li>
-<li>Which built-in neighbourhood you are in, and your settings.</li>
+<li>The notes you write (category, title, text, optional image), their comments and whether you starred them.</li>
+<li>The local services you list (name, category, the contact detail you type) and whether you marked one as "My pick".</li>
+<li>The name you gave your neighbourhood, and your settings.</li>
 </ul>
-<p>This data lives in local, app-private storage. Android's cloud backup is switched off for this app, so it is not copied to your Google account either. Uninstalling the app permanently deletes it. We have no copy and cannot recover it.</p>
-<h2>Device features the app uses</h2>
-<ul>
-<li><strong>Location</strong> (only if you allow it) — read on your device to pick the nearest built-in neighbourhood. Your coordinates are never stored and never sent anywhere.</li>
-</ul>
+<p>This data lives in local, app-private storage. Android's cloud backup is switched off for this app, so it is not copied to your Google account either. One thing does copy it: if you set up a new phone with Android's phone-to-phone transfer (cable or Wi-Fi, from your old phone), your notes, comments, services, neighbourhood name and settings move along with your other apps' data, directly between your two devices - they do not pass through us. Uninstalling the app permanently deletes it. We have no copy and cannot recover it.</p>
 <h2>What the app sends</h2>
-<p>The release build declares these permissions: <code>ACCESS_FINE_LOCATION</code> and <code>ACCESS_COARSE_LOCATION</code> (to pick your neighbourhood, on your device); <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (used by Firebase Analytics to record which store the app was installed from). It does <strong>not</strong> declare the advertising-ID permission. Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
+<p>The release build declares these permissions: <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>WAKE_LOCK</code> and <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (used by Firebase Analytics to record which store the app was installed from). It declares no location permission and does <strong>not</strong> declare the advertising-ID permission. Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -111,24 +108,30 @@ footer a{color:var(--accent)}
 <tbody>
 <tr>
 <td data-label="Third party">Google Firebase Crashlytics</td>
-<td data-label="What it receives">Crash stack traces, device model, OS version, app version</td>
+<td data-label="What it receives">Crash reports: stack traces, device model, OS version, app version; a Firebase installation ID for this copy of the app and app-session start events (sent to Firebase's logging service)</td>
 <td data-label="Why">So we can fix crashes</td>
 </tr>
 <tr>
 <td data-label="Third party">Google Firebase Analytics</td>
-<td data-label="What it receives">Event names (<code>app_open</code>, <code>post_created</code>, <code>upvote</code>), with only a post's category; plus what Firebase records automatically for every app: an app-instance ID that resets when you reinstall, device model, OS version, app version and an approximate country derived from your IP address</td>
+<td data-label="What it receives">Usage counts: event names (<code>app_open</code>, <code>post_created</code>, <code>note_starred</code>), with only a note's category, plus Firebase's automatic events (first open, sessions, screens); and what Firebase records automatically for every app: an app-instance ID that resets when you reinstall, device model, OS version, app version and an approximate country derived from your IP address</td>
 <td data-label="Why">So we can tell which features are used</td>
+</tr>
+<tr>
+<td data-label="Third party">Google Firebase Installations</td>
+<td data-label="What it receives">The random per-install ID itself (a Firebase installation ID) and the app's Firebase project identifiers, so the services above can tell installations apart</td>
+<td data-label="Why">Needed by Crashlytics and Analytics</td>
 </tr>
 </tbody>
 </table></div>
-<p>No post, comment, contact detail or location ever appears in any of these.</p>
-<p>Crash reports and analytics are processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+<p>No note, comment, contact detail or neighbourhood name ever appears in any of these.</p>
+<p>In short: the app sends crash reports and usage counts, with a random per-install ID, processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+<p>The Google Firebase Remote Config library is also bundled with the code, but it is switched off in this release: the app uses fixed built-in settings, reads no remote settings and does not contact the Remote Config service.</p>
 <h2>Advertising</h2>
-<p>The app shows <strong>no ads</strong>. An advertising library is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
+<p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
 <h2>Children</h2>
 <p>NeighborHub is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
-<p>Everything you create is stored only on your device — delete it in the app at any time, or uninstall to erase everything. For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
+<p>Everything you create is kept in the app on your device and never uploaded — delete a note, a comment or a service in the app at any time, or uninstall to erase everything. For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
 <h2>Changes</h2>
 <p>We may update this policy; the "last updated" date will change accordingly.</p>
 <h2>Contact</h2>
