@@ -216,7 +216,7 @@ done
 {
   printf '<h1>Privacy policies</h1>\n'
   printf '<p class="meta">Privacy policies for the apps listed below.</p>\n'
-  printf '<p>Each app keeps your content on your device. Each policy states exactly what the app does send, to which company, and why &mdash; including where your data is stored and whether it is encrypted.</p>\n'
+  printf '<p>Each app&rsquo;s policy says exactly what leaves the phone: what the app sends, to which company, and why &mdash; including where your data is stored and whether it is encrypted.</p>\n'
   printf '<ul class="apps">\n%s</ul>\n' "$index_items"
 } >"$tmp"
 
