@@ -68,6 +68,7 @@ APPS=(
   "notevault|notevault|NoteVault"
   "skycast|SkyCast|SkyCast"
   "skillish|vocab-kids-app|Skillish"
+  "habitmint|habit-mint|HabitMint"
 )
 
 # ---------------------------------------------------------------------------
