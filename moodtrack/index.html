@@ -77,14 +77,14 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>MoodTrack — Privacy Policy</h1>
-<p class="meta">Last updated: 29 October 2026</p>
-<p>MoodTrack ("the app", "we") is built privacy-first: your mood diary stays on your device, encrypted. This policy says exactly what the app does and does not do with your data, including the parts that are less flattering.</p>
+<p class="meta">Last updated: 25 November 2026 (exact Firebase disclosure, entries described as never uploaded, Firebase Installations named, the bundled-but-off Remote Config library named)</p>
+<p>MoodTrack ("the app", "we") is built privacy-first: your mood diary is kept encrypted in the app and is never uploaded. This policy says exactly what the app does and does not do with your data, including the parts that are less flattering.</p>
 <h2>The short version</h2>
 <ul>
-<li><strong>Your mood entries never leave your phone.</strong> They are stored locally, encrypted at rest on Android (SQLCipher), and are never uploaded to us or to anyone else.</li>
+<li><strong>Your mood entries are never uploaded.</strong> They are stored locally, encrypted at rest on Android (SQLCipher), and are not sent to us or to anyone else.</li>
 <li><strong>We do not require an account.</strong> No login, no email, no profile.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your entries with anyone.</li>
-<li><strong>The app does connect to the internet.</strong> Not for your entries — for crash reports, anonymous usage counts and purchases. Section "What the app sends" lists every one of them.</li>
+<li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> Not for your entries; it also connects to the internet for purchases. Section "What the app sends" lists every one of them.</li>
 </ul>
 <h2>What is stored on your device only (never transmitted)</h2>
 <ul>
@@ -116,13 +116,18 @@ footer a{color:var(--accent)}
 <td data-label="Why">So we can tell how many installs really start using the app, which features are used, and whether the upgrade screen works</td>
 </tr>
 <tr>
+<td data-label="Third party">Google Firebase Installations</td>
+<td data-label="What it receives">The random per-install ID itself (a Firebase installation ID) and the app's Firebase project identifiers, so the services above can tell installations apart</td>
+<td data-label="Why">Needed by Crashlytics and Analytics</td>
+</tr>
+<tr>
 <td data-label="Third party">Google Play Billing</td>
 <td data-label="What it receives">Your purchase</td>
 <td data-label="Why">So PRO can be sold</td>
 </tr>
 <tr>
 <td data-label="Third party">RevenueCat</td>
-<td data-label="What it receives">Your purchase / entitlement status (e.g. "premium active") and an anonymous app user ID</td>
+<td data-label="What it receives">Your purchase / entitlement status (e.g. "premium active") and a random app user ID</td>
 <td data-label="Why">So PRO follows you to a new device</td>
 </tr>
 <tr>
@@ -134,6 +139,7 @@ footer a{color:var(--accent)}
 </table></div>
 <p><strong>No rating, journal text, tag, date or entry id ever appears in any of these.</strong> MoodTrack's own diary events are bare names, and an automated test in our build (<code>AnalyticsSafetyTest</code>) fails the build if anything is ever attached to them; <code>activation_completed</code> carries only the fixed word <code>first_mood_saved</code> (<code>FunnelAnalyticsTest</code> checks it). The screen, button and error events carry only the fixed names above, and they are built so they cannot describe your diary: Save is reported as the same <code>entry_save</code> whatever you rated, the slider, the text fields and the tags are not reported at all, opening a day never says which day, and nothing on Insights (your trend or what lifts or lowers your mood) is reported. <strong>The "Get help now" page records nothing at all</strong> - not that you opened it, not how you got there (including the line shown after a low rating), and not a tap on any helpline. Another automated test (<code>AnalyticsPrivacyGuardTest</code>) fails if any of these events carries anything but those fixed names, or if the help page ever gains an analytics call. No log line in the app prints your entries either.</p>
 <p>We never receive your payment card details; those are handled solely by Google.</p>
+<p>The Google Firebase Remote Config library is also bundled with the code, but it is switched off in this release: the app uses fixed built-in settings, reads no remote settings and does not contact the Remote Config service.</p>
 <h2>What the app never touches</h2>
 <p>No camera. No microphone. No location. No contacts. No access to any other app's data.</p>
 <h2>Advertising</h2>
