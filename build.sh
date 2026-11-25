@@ -66,6 +66,8 @@ APPS=(
   "examforge|ExamForge|ExamForge"
   "eventradar|EventRadar|EventRadar"
   "notevault|notevault|NoteVault"
+  "skycast|SkyCast|SkyCast"
+  "skillish|vocab-kids-app|Skillish"
 )
 
 # ---------------------------------------------------------------------------

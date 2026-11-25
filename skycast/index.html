@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyCast — Privacy Policy</title>
+<link rel="canonical" href="https://roeist.github.io/legal/skycast/">
+<meta name="robots" content="index,follow">
+<style>
+:root{
+  --bg:#ffffff; --fg:#1a1c1e; --muted:#5b6166; --rule:#e2e5e8;
+  --accent:#0b5cab; --code-bg:#f2f4f6; --card:#f8f9fa;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#14161a; --fg:#e6e8ea; --muted:#a3abb2; --rule:#2b3036;
+    --accent:#79b3f5; --code-bg:#1e2229; --card:#191d22;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0 auto; padding:1.5rem 1.15rem 4rem; max-width:44rem;
+  background:var(--bg); color:var(--fg);
+  font:400 17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+h1{font-size:1.6rem; line-height:1.25; margin:0 0 .35rem}
+h2{font-size:1.2rem; line-height:1.3; margin:2.2rem 0 .6rem; padding-top:1rem; border-top:1px solid var(--rule)}
+h3{font-size:1.05rem; margin:1.6rem 0 .4rem}
+p{margin:0 0 1rem}
+ul{margin:0 0 1rem; padding-left:1.25rem}
+li{margin:0 0 .5rem}
+a{color:var(--accent)}
+strong{font-weight:600}
+.meta{color:var(--muted); font-size:.95rem; margin:0 0 1.75rem}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:.86em; background:var(--code-bg); padding:.12em .35em; border-radius:4px;
+  /* permission names such as BIND_GET_INSTALL_REFERRER_SERVICE are long: never let
+     one of them push the page into horizontal scrolling on a phone. */
+  overflow-wrap:anywhere; word-break:break-word;
+}
+.tw{overflow-x:auto; margin:0 0 1.25rem}
+table{border-collapse:collapse; width:100%; font-size:.95rem}
+th,td{text-align:left; vertical-align:top; padding:.6rem .7rem; border-bottom:1px solid var(--rule)}
+th{font-weight:600; color:var(--muted); font-size:.82rem; letter-spacing:.02em; text-transform:uppercase}
+nav{margin:0 0 1.5rem; font-size:.92rem}
+footer{margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--muted); font-size:.9rem}
+footer a{color:var(--accent)}
+.apps{list-style:none; padding:0; margin:1.5rem 0 0}
+.apps li{margin:0 0 .75rem}
+.apps a{
+  display:block; padding:.9rem 1rem; background:var(--card);
+  border:1px solid var(--rule); border-radius:10px;
+  text-decoration:none; color:var(--fg); font-weight:600;
+}
+.apps a span{display:block; font-weight:400; font-size:.9rem; color:var(--muted); margin-top:.15rem}
+/* Phones: a 3-column table is unreadable, so stack each row as a labelled card. */
+@media (max-width:640px){
+  body{padding:1.25rem 1rem 3rem; font-size:16px}
+  h1{font-size:1.4rem}
+  table,tbody,tr,td{display:block; width:100%}
+  thead{position:absolute; left:-9999px}
+  tr{margin:0 0 1rem; padding:.25rem .9rem .5rem; background:var(--card);
+     border:1px solid var(--rule); border-radius:10px}
+  td{border:0; padding:.55rem 0}
+  td+td{border-top:1px solid var(--rule)}
+  td::before{
+    content:attr(data-label); display:block; margin-bottom:.2rem;
+    font-size:.72rem; font-weight:600; letter-spacing:.04em;
+    text-transform:uppercase; color:var(--muted);
+  }
+}
+</style>
+</head>
+<body>
+<nav><a href="../">All apps</a></nav>
+<main>
+<h1>SkyCast — Privacy Policy</h1>
+<p class="meta">Last updated: 25 November 2026</p>
+<p>SkyCast ("the app", "we") shows the current weather and a 5-day forecast for your location or for the cities you choose, in the app and in home-screen widgets. This policy says exactly what the app does and does not do with your data.</p>
+<h2>The short version</h2>
+<ul>
+<li><strong>To get the weather, your location (rounded to about 100 m) or the city you choose is sent to OpenWeather.</strong> City searches you type go to OpenWeather too.</li>
+<li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> Section "What the app sends" lists every service the app talks to.</li>
+<li><strong>No account.</strong> No login, no email, no profile.</li>
+<li><strong>We never sell or rent your data</strong>, and we never share your saved cities with anyone.</li>
+<li><strong>No ads.</strong> The app shows no advertising and does not use the advertising ID.</li>
+</ul>
+<h2>What is stored in the app</h2>
+<ul>
+<li>Your saved (favourite) cities, recent searches and the last location the app showed, rounded to about 100 m.</li>
+<li>The weather and forecasts the app last downloaded, so it can show them again quickly, and each widget's chosen city.</li>
+<li>Your settings: temperature and wind units, language, dark mode, background updates.</li>
+</ul>
+<p>This data lives in the app's storage on your device. We have no copy of it. Android's own backup can copy it: your saved cities and settings are included in Android's backup to your Google account (when backup is turned on on your phone) and in a phone-to-phone transfer when you set up a new phone. Uninstalling the app deletes it from this phone; a copy in your Google backup is managed by Google under your account.</p>
+<h2>Device features the app uses</h2>
+<ul>
+<li><strong>Location</strong> (only if you allow it, and only while you use the app) — to show the weather where you are. The app reads your position through Google Play services' location service on your phone and rounds it to about 100 m before it uses it. The widgets and the background refresh use the saved, rounded location and your saved cities; they never ask for your position in the background. You can always pick a city by name instead.</li>
+<li><strong>Background updates</strong> (you can switch them off in Settings) — about once an hour, Android's job scheduler refreshes the weather for your saved cities so the widgets stay current. It restarts after the phone reboots.</li>
+</ul>
+<h2>What the app sends</h2>
+<p>The release build declares these permissions: <code>ACCESS_FINE_LOCATION</code> and <code>ACCESS_COARSE_LOCATION</code> (to show the weather where you are, when you allow it); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code> and <code>FOREGROUND_SERVICE</code> (used by Android's job scheduler for the hourly background refresh and to set it up again after a restart; the app runs no foreground service of its own); <code>com.android.vending.BILLING</code> (Google Play Billing, see the table); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (added by Google libraries the app includes; it lets them read which store the app was installed from). It does <strong>not</strong> declare the advertising-ID permission: the app's manifest removes <code>com.google.android.gms.permission.AD_ID</code> and the Android Ad Services permissions that bundled Google libraries would otherwise add.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Third party</th>
+<th>What it receives</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Third party">OpenWeather (api.openweathermap.org)</td>
+<td data-label="What it receives">Your location rounded to about 100 m, or the coordinates of the city you picked; the text you type in city search; the app's language; and, like any web request, your IP address. Requests run when you open or refresh the app, when a widget updates and during the hourly background refresh of your saved cities</td>
+<td data-label="Why">To get current conditions, the 5-day forecast, city search results and local city names</td>
+</tr>
+<tr>
+<td data-label="Third party">Google Firebase Crashlytics</td>
+<td data-label="What it receives">Crash stack traces, device model, OS version, app version; a Firebase installation ID for this copy of the app and app-session start events</td>
+<td data-label="Why">So we can fix crashes</td>
+</tr>
+<tr>
+<td data-label="Third party">Google Firebase Analytics</td>
+<td data-label="What it receives">Event names for the screens you open and the buttons you tap (for example <code>forecast_day_tap</code>, <code>search_submitted</code>, <code>change_temp_unit</code>, <code>background_sync_success</code>), with only counts, the day number, the length of a search (never its text), unit and language choices, and whether location permission was granted; plus what Firebase records automatically for every app: an app-instance ID that resets when you reinstall, device model, OS version, app version and an approximate country derived from your IP address. Never your location, a city name or a search text</td>
+<td data-label="Why">So we can tell which features are used</td>
+</tr>
+<tr>
+<td data-label="Third party">Google Firebase Installations</td>
+<td data-label="What it receives">The random per-install ID itself (a Firebase installation ID) and the app's Firebase project identifiers, so the services above can tell installations apart</td>
+<td data-label="Why">Needed by Crashlytics and Analytics</td>
+</tr>
+<tr>
+<td data-label="Third party">Google Play Billing</td>
+<td data-label="What it receives">When the app starts, it asks Google Play whether an earlier purchase needs to be restored. This release sells nothing (see the terms of use)</td>
+<td data-label="Why">To restore a purchase</td>
+</tr>
+<tr>
+<td data-label="Third party">Google Play (in-app updates)</td>
+<td data-label="What it receives">When you open the app, it asks Google Play whether a newer version of SkyCast is available</td>
+<td data-label="Why">To offer you an update</td>
+</tr>
+</tbody>
+</table></div>
+<p>Crash reports and analytics are processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. OpenWeather handles weather requests under its own privacy policy (openweather.co.uk/privacy-policy).</p>
+<p>Also bundled with the code but switched off in this release:</p>
+<ul>
+<li><strong>RevenueCat</strong>: the purchase library includes it, but this release talks to Google Play Billing directly and never contacts RevenueCat.</li>
+<li><strong>Google Firebase Remote Config</strong>: the app uses fixed built-in settings and does not contact the Remote Config service.</li>
+</ul>
+<h2>Advertising</h2>
+<p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: it is not started, no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID or send ad-personalisation signals. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
+<h2>Children</h2>
+<p>SkyCast is not directed to children under 13 and we do not knowingly collect data from them.</p>
+<h2>Your rights</h2>
+<p>Delete a saved city in the app at any time, or uninstall the app to erase everything it stored on this phone (a copy that Android's backup or phone-to-phone transfer made stays with that backup or new phone until you delete it there). We hold no copy of your cities or settings. For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests. This data is tied only to the random per-install ID, not to your name or email.</p>
+<h2>Changes</h2>
+<p>We may update this policy; the "last updated" date will change accordingly.</p>
+<h2>Contact</h2>
+<p>Questions? Email <strong>steinbergsteinberg41@gmail.com</strong>.</p>
+</main>
+<footer>
+<p>Contact: <a href="mailto:steinbergsteinberg41@gmail.com">steinbergsteinberg41@gmail.com</a></p>
+<p>This page is generated from the app&rsquo;s privacy-policy source file. Do not edit it by hand.</p>
+</footer>
+</body>
+</html>
