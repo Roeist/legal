@@ -77,7 +77,7 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>ExchanGo — Privacy Policy</h1>
-<p class="meta">Last updated: 24 November 2026</p>
+<p class="meta">Last updated: 25 November 2026 (Google AdMob and the bundled-but-unused RevenueCat library named)</p>
 <p>ExchanGo ("the app", "we") converts currencies with live exchange rates and keeps your favourite currency pairs and settings in the app's storage on your phone. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
@@ -121,12 +121,17 @@ footer a{color:var(--accent)}
 <td data-label="What it receives"><strong>Nothing in this version.</strong> The libraries are bundled with the code but switched off: no crash reports and no usage counts are sent, and no random per-install ID is created. The app uses fixed built-in settings</td>
 <td data-label="Why">—</td>
 </tr>
+<tr>
+<td data-label="Third party">RevenueCat (purchase library)</td>
+<td data-label="What it receives"><strong>Nothing in this version.</strong> The library is bundled with the code (inside the premium module), but the app checks the purchase with Google Play Billing directly and never contacts RevenueCat</td>
+<td data-label="Why">—</td>
+</tr>
 </tbody>
 </table></div>
 <p>No amount you convert, favourite or label ever appears in any of these.</p>
 <p>If a future version switches crash reports or usage counts on, this policy, the store listing and the Play Data safety form will say so before that version ships. Google Play is operated by Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 <h2>Advertising</h2>
-<p>The app shows <strong>no ads</strong>. An advertising library is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
+<p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
 <h2>Children</h2>
 <p>ExchanGo is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
