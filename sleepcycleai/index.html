@@ -77,24 +77,31 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>SleepCycleAI — Privacy Policy</h1>
-<p class="meta">Last updated: 29 October 2026</p>
-<p>SleepCycleAI ("the app", "we") is built privacy-first: your sleep log stays on your device. This policy says exactly what the app does and does not do with your data, including the parts that are less flattering.</p>
+<p class="meta">Last updated: 25 November 2026 (exact Firebase disclosure, every permission the app's own manifest declares listed with its purpose, Firebase Installations named, the bundled-but-off Remote Config library named)</p>
+<p>SleepCycleAI ("the app", "we") is built privacy-first: your sleep log is kept on your device and never uploaded. This policy says exactly what the app does and does not do with your data, including the parts that are less flattering.</p>
 <h2>The short version</h2>
 <ul>
-<li><strong>Your sleep sessions and history never leave your phone.</strong> They are stored in app-private storage on your device and are never uploaded to us or to anyone else.</li>
+<li><strong>Your sleep sessions and history are never uploaded.</strong> They are stored in app-private storage on your device and are never uploaded to us or to anyone else.</li>
 <li><strong>We do not require an account.</strong> No login, no email, no profile.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your sleep log with anyone.</li>
-<li><strong>The app does connect to the internet.</strong> Not for your sleep data — for crash reports, anonymous usage counts and purchases. Section "What the app sends" lists every one of them.</li>
+<li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> Not for your sleep data; it also connects to the internet for purchases. Section "What the app sends" lists every one of them.</li>
 </ul>
-<h2>What is stored on your device only (never transmitted)</h2>
+<h2>What is stored on your device (never uploaded)</h2>
 <ul>
 <li>Your sleep sessions and their computed quality scores and cycle estimates.</li>
 <li>Your alarm settings, alarm window and sound preferences.</li>
 </ul>
-<p>This data lives in local, app-private storage. Uninstalling the app permanently deletes it. We have no copy and cannot recover it.</p>
+<p>This data lives in local, app-private storage. Uninstalling the app permanently deletes it. We have no copy and cannot recover it. It is not part of Android's cloud backup. If you set up a new phone with Android's phone-to-phone transfer, Android copies it to that new phone, as it does for most apps; it goes from your old phone to your new one, never to us.</p>
 <p><strong>How it is stored, precisely.</strong> Your sleep sessions are kept in an ordinary <strong>plaintext SQLite database</strong> (<code>sleepcycleai.db</code>) inside the app's private storage directory. It is <strong>not encrypted</strong>. It is protected by Android's app sandbox — which keeps other apps out — but anyone who can read the device's storage (a rooted phone, an ADB backup, or someone holding your unlocked phone) could read it. SleepCycleAI also has <strong>no app lock or PIN</strong>. We would rather be precise than reassuring: if you need your sleep log to be encrypted at rest, this release does not do that.</p>
 <h2>What the app sends</h2>
-<p>The release manifest declares <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>; <code>com.android.vending.BILLING</code> for purchases; <code>com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE</code>, which Firebase Analytics uses to record which store the app was installed from; and <code>com.google.android.c2dm.permission.RECEIVE</code> for push transport. We do not declare any of them ourselves — every one arrives by manifest merge from the libraries below. Here is each one and what it is for:</p>
+<p>SleepCycleAI's own manifest declares these permissions, each for the smart alarm or the sleep sounds:</p>
+<ul>
+<li><code>SCHEDULE_EXACT_ALARM</code> and <code>USE_EXACT_ALARM</code> — so the smart alarm rings at the exact time you set (Android uses the first on older versions and the second from Android 13 on).</li>
+<li><code>USE_FULL_SCREEN_INTENT</code> — so the ringing alarm screen appears over the lock screen.</li>
+<li><code>POST_NOTIFICATIONS</code> — for the alarm notification and the "sleep sound is playing" notification.</li>
+<li><code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> — so sleep sounds and the alarm sound keep playing with the screen off, in a media-playback service that shows a notification while it runs.</li>
+</ul>
+<p>The libraries below add more by manifest merge: <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>; <code>com.android.vending.BILLING</code> for purchases; <code>com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE</code>, which Firebase Analytics uses to record which store the app was installed from; and <code>com.google.android.c2dm.permission.RECEIVE</code> for push transport. The advertising-ID permissions the libraries would add (<code>AD_ID</code> and Android's Ad Services IDs) are removed from the app. Here is each library and what it receives:</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -111,8 +118,13 @@ footer a{color:var(--accent)}
 </tr>
 <tr>
 <td data-label="Third party">Google Firebase Analytics</td>
-<td data-label="What it receives">SleepCycleAI's own events <code>app_open</code>, <code>alarm_set</code> and <code>session_logged</code> (a night was recorded), with <strong>no parameters</strong>. Two install-funnel events, each sent once per install: <code>first_run</code> (no parameters) and <code>activation_completed</code> with the fixed value <code>first_night_logged</code> (the first time a night is recorded in History - never its times or score). A user property <code>is_premium</code> (true or false: whether PRO is active on this copy). From the upgrade (PRO) screen only: <code>paywall_shown</code> / <code>paywall_dismissed</code> (where it was opened), <code>paywall_cta_tapped</code> / <code>checkout_started</code> (the product id of the plan), <code>purchase_succeeded</code> (product id, price, currency), <code>purchase_failed</code> (a failure code), <code>purchase_restored</code>, and <code>feature_used</code> (a tap on Restore purchases). To learn which parts of the app work, each with fixed labels from the app's code only: <code>screen_viewed</code> (which screen: <code>sleep</code>, <code>history</code>, <code>sounds</code>, <code>settings</code>, <code>paywall</code> or <code>alarm_ring</code>); <code>screen_time</code> (that screen name and a broad range of time spent on the screen such as <code>lt_5s</code> or <code>2m_10m</code> - never the exact time, and never how long you slept); <code>button_tapped</code> (a fixed button name such as <code>nav_history</code>, <code>night_start</code>, <code>sound_select</code> or <code>restore_purchases</code>, and the screen it was on - never which sound, which wake-up time, which sleep target or which night); <code>error_shown</code> (a fixed notice code such as <code>night_save_failed</code>, <code>notifications_blocked</code> or <code>purchase_failed</code>, and the screen); and, with no parameters, <code>night_start_succeeded</code>, <code>night_save_succeeded</code> / <code>night_save_failed</code>, <code>night_delete_succeeded</code> / <code>night_delete_failed</code> and <code>restore_succeeded</code> / <code>restore_failed</code>. Plus what Firebase records automatically for every app: an app-instance ID that resets when you reinstall, device model, OS version, app version and an approximate country derived from your IP address</td>
+<td data-label="What it receives">SleepCycleAI's own events <code>app_open</code>, <code>alarm_set</code> and <code>session_logged</code> (a night was recorded), with <strong>nothing attached by the app</strong>. Two install-funnel events, each sent once per install: <code>first_run</code> (nothing attached) and <code>activation_completed</code> with the fixed value <code>first_night_logged</code> (the first time a night is recorded in History - never its times or score). A user property <code>is_premium</code> (true or false: whether PRO is active on this copy). From the upgrade (PRO) screen only: <code>paywall_shown</code> / <code>paywall_dismissed</code> (where it was opened), <code>paywall_cta_tapped</code> / <code>checkout_started</code> (the product id of the plan), <code>purchase_succeeded</code> (product id, price, currency), <code>purchase_failed</code> (a failure code), <code>purchase_restored</code>, and <code>feature_used</code> (a tap on Restore purchases). To learn which parts of the app work, each with fixed labels from the app's code only: <code>screen_viewed</code> (which screen: <code>sleep</code>, <code>history</code>, <code>sounds</code>, <code>settings</code>, <code>paywall</code> or <code>alarm_ring</code>); <code>screen_time</code> (that screen name and a broad range of time spent on the screen such as <code>lt_5s</code> or <code>2m_10m</code> - never the exact time, and never how long you slept); <code>button_tapped</code> (a fixed button name such as <code>nav_history</code>, <code>night_start</code>, <code>sound_select</code> or <code>restore_purchases</code>, and the screen it was on - never which sound, which wake-up time, which sleep target or which night); <code>error_shown</code> (a fixed notice code such as <code>night_save_failed</code>, <code>notifications_blocked</code> or <code>purchase_failed</code>, and the screen); and, with nothing attached, <code>night_start_succeeded</code>, <code>night_save_succeeded</code> / <code>night_save_failed</code>, <code>night_delete_succeeded</code> / <code>night_delete_failed</code> and <code>restore_succeeded</code> / <code>restore_failed</code>. Plus what Firebase records automatically for every app: an app-instance ID that resets when you reinstall, device model, OS version, app version and an approximate country derived from your IP address</td>
 <td data-label="Why">So we can tell how many installs really start using the app, which screens and buttons are used, and whether the upgrade screen works</td>
+</tr>
+<tr>
+<td data-label="Third party">Google Firebase Installations</td>
+<td data-label="What it receives">The random per-install ID itself (a Firebase installation ID) and the app's Firebase project identifiers, so the services above can tell installations apart</td>
+<td data-label="Why">Needed by Crashlytics and Analytics</td>
 </tr>
 <tr>
 <td data-label="Third party">Google Firebase Cloud Messaging</td>
@@ -126,7 +138,7 @@ footer a{color:var(--accent)}
 </tr>
 <tr>
 <td data-label="Third party">RevenueCat</td>
-<td data-label="What it receives">Your purchase / entitlement status (e.g. "premium active") and an anonymous app user ID</td>
+<td data-label="What it receives">Your purchase / entitlement status (e.g. "premium active") and a random app user ID</td>
 <td data-label="Why">So PRO follows you to a new device</td>
 </tr>
 <tr>
@@ -138,6 +150,7 @@ footer a{color:var(--accent)}
 </table></div>
 <p><strong>No bedtime, wake time, alarm time, sleep length, sleep stage, quality score, sound you slept to or date of a night ever appears in any of these.</strong> The app's night events (<code>app_open</code>, <code>alarm_set</code>, <code>session_logged</code> and the <code>night_*</code> outcomes) are bare names, and an automated test in our build (<code>AnalyticsSafetyTest</code>) fails the build if anything is ever attached to them; <code>activation_completed</code> carries only the fixed word <code>first_night_logged</code> (<code>FunnelAnalyticsTest</code> checks it). The screen, button and notice events carry only labels written into the app's code - another automated test (<code>AnalyticsPrivacyGuardTest</code>) fails the build if any of them would send anything else, such as a time, a number or a sound name. No log line in the app prints your sleep data either.</p>
 <p>We never receive your payment card details; those are handled solely by Google.</p>
+<p>The Google Firebase Remote Config library is also bundled with the code, but it is switched off in this release: the app uses fixed built-in settings, reads no remote settings and does not contact the Remote Config service.</p>
 <h2>Alarms and notifications</h2>
 <p>The smart alarm needs to schedule an exact alarm, hold a wake lock so it can ring, restart itself after your phone reboots, post a notification when it fires and show the ringing screen over the lock screen. That is why the app requests the exact-alarm, wake-lock, boot-completed, notification and full-screen-notification permissions. So that the alarm also survives a restart during the night before you unlock the phone, the time of the next alarm (only that time — no sleep data) is kept in the part of the app's private storage that is readable before the first unlock. Sleep sounds keep playing with the screen off through a media-playback foreground service, which shows a "sleep sound is playing" notification while it runs; the same service plays your alarm sound when the alarm goes off, until you dismiss or snooze it (at most 10 minutes). Nothing about the alarm or the sounds is sent anywhere.</p>
 <h2>Advertising</h2>
@@ -147,7 +160,7 @@ footer a{color:var(--accent)}
 <h2>Children</h2>
 <p>SleepCycleAI is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
-<p>Your sleep data is stored only on your device. You can delete any night in the app (History, then Delete on that night; there is no undo). Nights cannot be edited. Uninstalling the app (or clearing its storage in Android Settings) erases everything; we hold no copy. For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
+<p>Your sleep data is stored on your device and never uploaded. You can delete any night in the app (History, then Delete on that night; there is no undo). Nights cannot be edited. Uninstalling the app (or clearing its storage in Android Settings) erases everything; we hold no copy. For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
 <h2>Changes</h2>
 <p>We may update this policy; the "last updated" date will change accordingly.</p>
 <h2>Contact</h2>
