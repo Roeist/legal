@@ -77,24 +77,24 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>FlashBrain — Privacy Policy</h1>
-<p class="meta">Last updated: 29 October 2026</p>
-<p>FlashBrain ("the app", "we") is built privacy-first: your decks and cards stay on your device. This policy says exactly what the app does and does not do with your data, including the parts that are less flattering.</p>
+<p class="meta">Last updated: 25 November 2026 (exact Firebase disclosure, Firebase Installations named, the bundled-but-off Remote Config library named)</p>
+<p>FlashBrain ("the app", "we") is built privacy-first: your decks and cards are never uploaded. This policy says exactly what the app does and does not do with your data, including the parts that are less flattering.</p>
 <h2>The short version</h2>
 <ul>
-<li><strong>Your decks, cards and review history never leave your phone.</strong> They are stored in app-private storage on your device and are never uploaded to us or to anyone else.</li>
+<li><strong>Your decks, cards and review history are never uploaded.</strong> They are kept in app-private storage on your device and are never uploaded to us or to anyone else. Android's own phone-to-phone transfer can copy them to your new phone (see below).</li>
 <li><strong>We do not require an account.</strong> No login, no email, no profile.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your card content with anyone.</li>
-<li><strong>The app does connect to the internet.</strong> Not for your cards — for crash reports, anonymous usage counts and purchases. Section "What the app sends" lists every one of them.</li>
+<li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> It also connects to the internet for purchases, never for your cards. Section "What the app sends" lists every one of them.</li>
 </ul>
-<h2>What is stored on your device only (never transmitted)</h2>
+<h2>What is kept in the app and never uploaded</h2>
 <ul>
 <li>Your decks, your cards, and the spaced-repetition schedule for each card.</li>
 <li>Your settings.</li>
 </ul>
-<p>This data lives in local, app-private storage. Uninstalling the app permanently deletes it. We have no copy and cannot recover it. Because there is no account, your decks do not follow you to another device — export a CSV if you want to move them.</p>
+<p>This data lives in local, app-private storage. Uninstalling the app permanently deletes it. We have no copy and cannot recover it. There is no account and no cloud backup: the app opts out of Android's cloud backup. Android's phone-to-phone transfer (the cable or Wi-Fi copy offered while you set up a new phone) can still copy this data to your new phone; that copy goes from your old phone to your new one, and we are not involved in it. Otherwise, export a CSV to move your decks.</p>
 <p>A CSV you export leaves the app only through your device's share sheet, to whichever app or person you choose. We never see it.</p>
 <h2>What the app sends</h2>
-<p>The release manifest declares <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>; <code>com.android.vending.BILLING</code> for purchases; <code>com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE</code> (used by Firebase Analytics to record which store the app was installed from); and <code>WAKE_LOCK</code> and <code>FOREGROUND_SERVICE</code>, which the Google Play and Firebase libraries merge in — we run no foreground service of our own. We declare none of these ourselves; every one arrives by manifest merge from the libraries below. The advertising-ID permissions those libraries would also add (<code>AD_ID</code> and the Android Ad Services permissions) are removed from the app, and Firebase is told not to collect the advertising ID. Here is each third party and what it receives:</p>
+<p>The release manifest declares <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>; <code>com.android.vending.BILLING</code> for purchases; <code>com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE</code> (used by Firebase Analytics to record which store the app was installed from); and <code>WAKE_LOCK</code> and <code>FOREGROUND_SERVICE</code>, which the Google Play and Firebase libraries merge in — we run no foreground service of our own. We declare none of these ourselves; every one arrives by manifest merge from the libraries below. The advertising-ID permissions those libraries would also add (<code>AD_ID</code> and the Android Ad Services permissions) are removed from the app, and Firebase is told not to collect the advertising ID. The crash reports and usage counts below carry a random per-install ID (a Firebase installation ID and an Analytics app-instance ID, both reset when you reinstall), never your name, email or card content. Here is each third party and what it receives:</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -115,13 +115,18 @@ footer a{color:var(--accent)}
 <td data-label="Why">So we can tell which parts of the app are used and whether the tip works</td>
 </tr>
 <tr>
+<td data-label="Third party">Google Firebase Installations</td>
+<td data-label="What it receives">The random per-install ID itself (a Firebase installation ID) and the app's Firebase project identifiers, so the services above can tell installations apart</td>
+<td data-label="Why">Needed by Crashlytics and Analytics</td>
+</tr>
+<tr>
 <td data-label="Third party">Google Play Billing</td>
 <td data-label="What it receives">Your purchase</td>
 <td data-label="Why">So the one-time supporter tip can be sold</td>
 </tr>
 <tr>
 <td data-label="Third party">RevenueCat</td>
-<td data-label="What it receives">Your purchase status and an anonymous app user ID</td>
+<td data-label="What it receives">Your purchase status and a random app user ID</td>
 <td data-label="Why">So the supporter tip is restorable on a new device</td>
 </tr>
 <tr>
@@ -133,12 +138,13 @@ footer a{color:var(--accent)}
 </table></div>
 <p><strong>No deck name, card front or card back ever appears in any of these, and nothing ties a tap to a card:</strong> <code>button_tapped</code> says that a grade button such as <code>grade_again</code> was pressed, never on which card. The only values attached to analytics events are the ones listed above.</p>
 <p>We never receive your payment card details; those are handled solely by Google.</p>
+<p>The Google Firebase Remote Config library is also bundled with the code, but it is switched off in this release: the app uses fixed built-in settings, reads no remote settings and does not contact the Remote Config service.</p>
 <h2>Advertising</h2>
 <p>The Google Mobile Ads SDK ships inside the app but advertising is <strong>switched off</strong> in this release, so no ad is requested and no ad is shown. The app does not use your advertising ID: the permission is removed from the app and Firebase's advertising-ID collection is turned off. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
 <h2>Children</h2>
 <p>FlashBrain is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
-<p>Your study data is stored only on your device — delete decks in-app at any time, or uninstall to erase everything. For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
+<p>Your study data is never uploaded — delete decks in-app at any time, or uninstall to erase everything on this phone. For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
 <h2>Terms of Use</h2>
 <p>The terms that apply to the app and to the optional tip are at https://roeist.github.io/legal/flashbrain/terms/ (also linked in Settings and in the tip sheet).</p>
 <h2>Changes</h2>
