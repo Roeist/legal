@@ -77,7 +77,7 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>VoiceMemoPro — Privacy Policy</h1>
-<p class="meta">Last updated: 24 November 2026 (exact Firebase disclosure, phone-to-phone transfer, Firebase Installations, Remote Config)</p>
+<p class="meta">Last updated: 25 November 2026 (phone-to-phone copy kept after uninstall, Google AdMob named)</p>
 <p>VoiceMemoPro ("the app", "we") records voice memos and organises them in folders and tags, on your device. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
@@ -95,7 +95,7 @@ footer a{color:var(--accent)}
 <p>This data lives in local, app-private storage. When you delete a memo, the app offers Undo for about 10 seconds; after that the recording's audio file is deleted from your device as well. A recording you stop and then cancel (or record over before saving) is deleted straight away. If the app is closed by the system in the middle of a recording, the next time you open it the part that was recorded appears in your list as an ordinary memo, so you can keep or delete it. Android's cloud backup is switched off for this app, so it is not copied to your Google account either. One thing does copy it: if you set up a new phone with Android's phone-to-phone transfer (cable or Wi-Fi, from your old phone), your memos move along with your other apps' data, directly between your two devices - they do not pass through us. Uninstalling the app permanently deletes it. We have no copy and cannot recover it.</p>
 <h2>Device features the app uses</h2>
 <ul>
-<li><strong>Microphone</strong> — only while you are recording, and only while the app is on screen (the screen stays on during a recording; leaving the app stops the recording and saves it). Audio is saved only in the app's private storage and is never uploaded or analysed.</li>
+<li><strong>Microphone</strong> — only while you are recording, and only while the app is on screen (the screen stays on during a recording; leaving the app stops the recording and saves it). Audio is saved in the app's private storage and is never uploaded or analysed.</li>
 </ul>
 <h2>What the app sends</h2>
 <p>The release build declares these permissions: <code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> (keeps playback of a memo going when you leave the app); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>RECORD_AUDIO</code> (to record your memos); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (used by Firebase Analytics to record which store the app was installed from). It does <strong>not</strong> declare the advertising-ID permission. Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
@@ -129,11 +129,11 @@ footer a{color:var(--accent)}
 <p>Crash reports and analytics are processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 <p>The Google Firebase Remote Config library is also bundled with the code, but it is switched off in this release: the app uses fixed built-in settings, reads no remote settings and does not contact the Remote Config service.</p>
 <h2>Advertising</h2>
-<p>The app shows <strong>no ads</strong>. An advertising library is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
+<p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
 <h2>Children</h2>
 <p>VoiceMemoPro is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
-<p>Everything you create is kept in the app on your device and never uploaded — delete a memo, folder or tag in the app at any time (a deleted memo's recording is removed once Undo is gone), or uninstall to erase everything. For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
+<p>Everything you create is kept in the app on your device and never uploaded — delete a memo, folder or tag in the app at any time (a deleted memo's recording is removed once Undo is gone), or uninstall to erase it from this phone (a copy that Android's phone-to-phone transfer made on a new phone stays there until you delete it in the app on that phone). For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
 <h2>Changes</h2>
 <p>We may update this policy; the "last updated" date will change accordingly.</p>
 <h2>Contact</h2>
