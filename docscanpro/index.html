@@ -77,14 +77,14 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>DocScanPro — Privacy Policy</h1>
-<p class="meta">Last updated: 25 November 2026 (phone-to-phone transfer disclosed, the per-install ID named, Google AdMob named)</p>
+<p class="meta">Last updated: 27 November 2026 (Firebase Crashlytics and Analytics now ship in the release: what they receive, Firebase Installations and the bundled, switched-off Remote Config named)</p>
 <p>DocScanPro ("the app", "we") scans paper documents with your camera into multi-page PDFs, stored on your device. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
 <li><strong>Your scans are never uploaded; they leave the app only if you export them.</strong> They are kept in app-private storage on your device and are never uploaded to us or to anyone else. Android's phone-to-phone transfer can copy them to a new phone (see below).</li>
 <li><strong>No account.</strong> No login, no email, no profile.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your content with anyone.</li>
-<li><strong>The app does connect to the internet</strong> — not for your content: only for crash reports and usage counts, which carry a random per-install ID, and the Google services listed below. Section "What the app sends" lists every one of them.</li>
+<li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> It does not send your content. Section "What the app sends" lists every service.</li>
 <li><strong>No ads.</strong> The app shows no advertising and does not use the advertising ID.</li>
 </ul>
 <h2>What is stored in the app</h2>
@@ -112,24 +112,34 @@ footer a{color:var(--accent)}
 <tbody>
 <tr>
 <td data-label="Third party">Google Firebase Crashlytics</td>
-<td data-label="What it receives">Crash stack traces, device model, OS version, app version</td>
-<td data-label="Why">So we can fix crashes</td>
+<td data-label="What it receives">Crash reports: the stack trace, device model, OS version and app version, with the random per-install ID</td>
+<td data-label="Why">So we can find and fix crashes</td>
 </tr>
 <tr>
-<td data-label="Third party">Google Firebase Analytics</td>
-<td data-label="What it receives">Event names (<code>app_open</code>, <code>document_created</code>, <code>document_exported</code>), with only the page count of an export — never page images, titles or text; plus what Firebase records automatically for every app: an app-instance ID that resets when you reinstall, device model, OS version, app version and an approximate country derived from your IP address</td>
+<td data-label="Third party">Google Analytics for Firebase (Firebase Analytics)</td>
+<td data-label="What it receives">Usage counts: app events (<code>app_open</code>, and <code>document_exported</code> with only the page count of the export — never page images, titles or text); plus what Firebase records automatically for every app: the random per-install ID, device model, OS version, app version and an approximate country derived from your IP address</td>
 <td data-label="Why">So we can tell which features are used</td>
+</tr>
+<tr>
+<td data-label="Third party">Google Firebase Installations</td>
+<td data-label="What it receives">Creates the random per-install ID that Crashlytics and Analytics attach to their data. It resets when you reinstall the app and is not linked to your name, email or any account</td>
+<td data-label="Why">Lets Firebase count installs and group one install's crash reports</td>
+</tr>
+<tr>
+<td data-label="Third party">Google Firebase Remote Config</td>
+<td data-label="What it receives">Nothing: the library is bundled, switched off in this release. The app uses fixed built-in settings and fetches nothing from Remote Config</td>
+<td data-label="Why">—</td>
 </tr>
 </tbody>
 </table></div>
-<p>No page image, document title or document text ever appears in any of these.</p>
+<p>Like any internet request, these connections show Google your device's IP address; Google uses it to derive the approximate country above. Everything is sent encrypted (HTTPS). No page image, document title or document text ever appears in any of these.</p>
 <p>Crash reports and analytics are processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 <h2>Advertising</h2>
 <p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
 <h2>Children</h2>
 <p>DocScanPro is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
-<p>Everything you create is kept in the app on your device and never uploaded — delete it in the app at any time, or uninstall to erase it from this phone (a copy that Android's phone-to-phone transfer made on a new phone stays there until you delete it in the app on that phone). For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
+<p>Everything you create is kept in the app on your device and never uploaded — delete it in the app at any time, or uninstall to erase it from this phone (a copy that Android's phone-to-phone transfer made on a new phone stays there until you delete it in the app on that phone). For the crash reports and usage counts listed above: email us at the address below and we will delete the data Firebase holds for your install. Reinstalling the app gives it a new random per-install ID, so the old data is no longer linked to it. Google acts as our processor — see Google's privacy policy.</p>
 <h2>Changes</h2>
 <p>We may update this policy; the "last updated" date will change accordingly.</p>
 <h2>Contact</h2>
