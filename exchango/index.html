@@ -77,20 +77,20 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>ExchanGo — Privacy Policy</h1>
-<p class="meta">Last updated: 25 November 2026 (Google AdMob and the bundled-but-unused RevenueCat library named)</p>
+<p class="meta">Last updated: 27 November 2026 (this release switches on Google Firebase crash reports and usage counts; Firebase Crashlytics, Firebase Analytics and Firebase Installations described below)</p>
 <p>ExchanGo ("the app", "we") converts currencies with live exchange rates and keeps your favourite currency pairs and settings in the app's storage on your phone. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
 <li><strong>No account.</strong> No login, no email, no profile.</li>
 <li><strong>Your favourites and settings are not sent to us.</strong> They are kept in the app's private storage on your phone. Like most Android apps, ExchanGo lets Android include them in your device backup to your Google account (when backup is turned on) and copy them to a new phone in a phone-to-phone transfer.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your content with anyone.</li>
-<li><strong>The app does connect to the internet</strong> — to download exchange rates from freecurrencyapi.com and to ask Google Play whether the premium upgrade was bought earlier. Section "What the app sends" lists every one of them.</li>
-<li><strong>This version has no crash reporting and no usage statistics.</strong> The Google Firebase libraries are bundled but switched off: nothing is sent to Firebase.</li>
+<li><strong>The app does connect to the internet</strong> — to download exchange rates from freecurrencyapi.com, to send crash reports and usage counts to Google Firebase, and to ask Google Play whether the premium upgrade was bought earlier. Section "What the app sends" lists every one of them.</li>
+<li><strong>Crash reports and usage counts.</strong> The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID. Section "What the app sends" says what they contain.</li>
 <li><strong>No ads.</strong> The app shows no advertising and does not use the advertising ID.</li>
 </ul>
 <h2>What is stored on your phone</h2>
 <ul>
-<li>Downloaded exchange rates (a cache, so the converter can use your last rates when there is no connection).</li>
+<li>Downloaded exchange rates (a cache: after each update the converter keeps the last rates it downloaded, and falls back on them when it cannot reach the rates service).</li>
 <li>Your favourite currency pairs, their default amounts and labels, and your settings.</li>
 <li>Whether the premium upgrade was bought (cached from Google Play).</li>
 </ul>
@@ -112,14 +112,29 @@ footer a{color:var(--accent)}
 <td data-label="Why">To show current exchange rates</td>
 </tr>
 <tr>
+<td data-label="Third party">Google Firebase Crashlytics</td>
+<td data-label="What it receives">When the app crashes: a crash report — the stack trace (where in the app's code the error happened), device model, Android (OS) version and app version — with the random per-install ID. Like any web request, it reveals your IP address to Google</td>
+<td data-label="Why">To find and fix crashes</td>
+</tr>
+<tr>
+<td data-label="Third party">Google Analytics for Firebase (Firebase Analytics)</td>
+<td data-label="What it receives">Usage counts: app events such as the first launch, a session starting, a screen being opened (converter, rates, favourites, settings), a conversion being made, and whether the premium upgrade is owned — with the random per-install ID. Like any web request, it reveals your IP address to Google. It does not collect the advertising ID</td>
+<td data-label="Why">To see which features are used and improve the app</td>
+</tr>
+<tr>
+<td data-label="Third party">Firebase Installations</td>
+<td data-label="What it receives">Creates the random per-install ID that Crashlytics and Analytics attach to what they send. It is generated on your phone, is not your name, email, phone number or advertising ID, and is replaced when you reinstall the app</td>
+<td data-label="Why">So reports from the same install can be grouped</td>
+</tr>
+<tr>
+<td data-label="Third party">Firebase Remote Config</td>
+<td data-label="What it receives"><strong>Nothing.</strong> Bundled, switched off in this release: the app uses fixed built-in settings and fetches no configuration</td>
+<td data-label="Why">—</td>
+</tr>
+<tr>
 <td data-label="Third party">Google Play Billing</td>
 <td data-label="What it receives">A check, at launch, for an earlier purchase of the premium upgrade (premium is not on sale in this version)</td>
 <td data-label="Why">So a purchase can be restored</td>
-</tr>
-<tr>
-<td data-label="Third party">Google Firebase (Crashlytics, Analytics, Installations, Remote Config)</td>
-<td data-label="What it receives"><strong>Nothing in this version.</strong> The libraries are bundled with the code but switched off: no crash reports and no usage counts are sent, and no random per-install ID is created. The app uses fixed built-in settings</td>
-<td data-label="Why">—</td>
 </tr>
 <tr>
 <td data-label="Third party">RevenueCat (purchase library)</td>
@@ -128,14 +143,14 @@ footer a{color:var(--accent)}
 </tr>
 </tbody>
 </table></div>
-<p>No amount you convert, favourite or label ever appears in any of these.</p>
-<p>If a future version switches crash reports or usage counts on, this policy, the store listing and the Play Data safety form will say so before that version ships. Google Play is operated by Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+<p>The app does not put the amounts you convert, your favourites or their labels into crash reports or usage counts, and does not send them to freecurrencyapi.com or Google Play.</p>
+<p>Google Firebase and Google Play are operated by Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a> (Firebase details: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>). Firebase Crashlytics keeps crash reports for 90 days; Firebase Analytics keeps the per-install event data for the retention period set in our Firebase project (at most 14 months) and then deletes it. If a future version sends anything more, this policy, the store listing and the Play Data safety form will say so before that version ships.</p>
 <h2>Advertising</h2>
 <p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
 <h2>Children</h2>
 <p>ExchanGo is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
-<p>You can delete your favourites in the app at any time, or uninstall the app to erase its data from the phone; your device backup is managed in your Google account settings. For purchase data held by Google Play, see Google's privacy policy.</p>
+<p>You can delete your favourites in the app at any time, or uninstall the app to erase its data from the phone; your device backup is managed in your Google account settings. Uninstalling also stops crash reports and usage counts, and a new install gets a new random ID. Crash reports and usage counts carry only the random per-install ID and nothing that names you; Google deletes them after the periods above. Questions about them: email us (address below). For purchase data held by Google Play, see Google's privacy policy.</p>
 <h2>Changes</h2>
 <p>We may update this policy; the "last updated" date will change accordingly.</p>
 <h2>Contact</h2>
