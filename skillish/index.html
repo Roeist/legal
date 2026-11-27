@@ -77,15 +77,15 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>Skillish — Privacy Policy</h1>
-<p class="meta">Last updated: 25 November 2026</p>
+<p class="meta">Last updated: 27 November 2026</p>
 <p>Skillish ("the app", "we") is a vocabulary game for young children: picture word cards, memory games, stars, missions and a dress-up avatar. Because children use it, this policy is written for <strong>parents and guardians</strong>. It says exactly what the app does and does not do with data, including the parts that use the internet.</p>
 <h2>The short version</h2>
 <ul>
-<li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> Section "What the app sends" lists every service the app talks to and what each one receives.</li>
+<li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> In Skillish, "usage counts" means only the app-session start events that Firebase Crashlytics uses to work out how often the app crashes. The app contains <strong>no analytics library</strong>: it does not record which screens your child opens, which words they play, their answers, scores or avatar choices. Section "What the app sends" lists every service the app talks to and what each one receives.</li>
 <li><strong>No account to create.</strong> The app never asks for an email address, a phone number, a password, a photo, a voice recording or a location.</li>
 <li><strong>Your child's name stays out of every upload.</strong> The first name or nickname typed in at the start is kept in the app's storage on the phone and is never sent to us; no service the app talks to receives it.</li>
-<li><strong>No ads, no chat, no public profile.</strong> Children cannot talk to other people in the app and nothing your child does is shown to other users.</li>
-<li><strong>Grown-up areas sit behind a parental gate</strong>: settings for grown-ups, Google Play Games, purchases and the links that leave the app.</li>
+<li><strong>No ads, nothing to buy, no chat, no public profile.</strong> The app contains no advertising library and no in-app purchase. Children cannot talk to other people in the app and nothing your child does is shown to other users.</li>
+<li><strong>Grown-up areas sit behind a parental gate</strong>: settings for grown-ups, Reset this device and the links that leave the app.</li>
 <li><strong>We never sell or rent data</strong>, and nothing the app collects is used for advertising or to build a profile of your child.</li>
 </ul>
 <h2>What is stored in the app</h2>
@@ -94,7 +94,7 @@ footer a{color:var(--accent)}
 <li>The avatar your child builds (cartoon hero, skin tone, hair and clothes), stars, coins, XP and level, missions, achievements, daily streak and which words have been practised.</li>
 <li>The word lists and pictures the app has downloaded, and your settings (language, sounds, reminders).</li>
 </ul>
-<p>This data lives in the app's storage on the phone. Android's own backup can copy it: it is included in Android's backup to your Google account (when backup is turned on on the phone) and in a phone-to-phone transfer when you set up a new phone. You can erase the name, avatar and progress on the phone at any time with <strong>Reset this device</strong> (on the Profile screen, behind the parental gate), or by uninstalling the app; a copy in your Google backup is managed by Google under your account.</p>
+<p>This data lives in the app's storage on the phone and is not uploaded. Android's own backup can copy it: it is included in Android's backup to your Google account (when backup is turned on on the phone) and in a phone-to-phone transfer when you set up a new phone. You can erase the name, avatar and progress on the phone at any time with <strong>Reset this device</strong> (on the Profile screen, behind the parental gate), or by uninstalling the app; a copy in your Google backup is managed by Google under your account.</p>
 <h2>Device features the app uses</h2>
 <ul>
 <li><strong>Notifications</strong> (only if you allow them) — a daily practice reminder that the app schedules on the phone, and occasional messages we send through Firebase Cloud Messaging (see the table). A reminder can show your child's first name: the app adds it on the phone, the name is not part of the message we send.</li>
@@ -102,7 +102,7 @@ footer a{color:var(--accent)}
 <li><strong>Text-to-speech</strong> — words are read aloud by the text-to-speech engine installed on the phone.</li>
 </ul>
 <h2>What the app sends</h2>
-<p>The release build declares these permissions: <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>POST_NOTIFICATIONS</code> (the reminders and messages above, if you allow them); <code>VIBRATE</code> (haptic feedback); <code>com.android.vending.BILLING</code> (Google Play Billing, see the table); <code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code> and <code>RECEIVE_BOOT_COMPLETED</code> (used by Android's job scheduler and the Google Firebase libraries to run the daily reminder and the word-list refresh, and to set them up again after the phone restarts; the app runs no foreground service of its own); <code>com.google.android.c2dm.permission.RECEIVE</code> (Firebase Cloud Messaging, to receive our messages); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (added by Google libraries the app includes; it lets them read which store the app was installed from). It does <strong>not</strong> declare the advertising-ID permission: the app's manifest removes <code>com.google.android.gms.permission.AD_ID</code> and the Android Ad Services permissions that bundled Google libraries would otherwise add.</p>
+<p>The release build declares these permissions: <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>POST_NOTIFICATIONS</code> (the reminders and messages above, if you allow them); <code>VIBRATE</code> (haptic feedback); <code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code> and <code>RECEIVE_BOOT_COMPLETED</code> (used by Android's job scheduler and the Google Firebase libraries to run the daily reminder and the word-list refresh, and to set them up again after the phone restarts; the app runs no foreground service of its own); <code>com.google.android.c2dm.permission.RECEIVE</code> (Firebase Cloud Messaging, to receive our messages). It does <strong>not</strong> declare the advertising-ID permission: the app's manifest removes <code>com.google.android.gms.permission.AD_ID</code> and the Android Ad Services permissions, and it declares no purchase permission.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -114,13 +114,8 @@ footer a{color:var(--accent)}
 <tbody>
 <tr>
 <td data-label="Third party">Google Firebase Crashlytics</td>
-<td data-label="What it receives">Crash stack traces, device model, OS version, app version, the app's current feature-switch values; a Firebase installation ID for this copy of the app and app-session start events</td>
+<td data-label="What it receives">Crash stack traces, device model, OS version, app version, the app's current feature-switch values; a Firebase installation ID for this copy of the app and app-session start events (the "usage counts" above)</td>
 <td data-label="Why">So we can fix crashes</td>
-</tr>
-<tr>
-<td data-label="Third party">Google Firebase Analytics</td>
-<td data-label="What it receives">Event names for the screens opened and the game actions taken (for example <code>lesson_completed</code>, <code>answer_submitted</code>, <code>memory_game_completed</code>, <code>mission_claimed</code>, <code>avatar_saved</code>), with the word or category shown, whether an answer was right, scores, time spent, the avatar choices (hero type, skin tone, hair and clothing items) and the level, XP and streak; plus what Firebase records automatically for every app: an app-instance ID that resets when you reinstall, device model, OS version, app version and an approximate country derived from the IP address. Never your child's name. The advertising ID is not collected and ad-personalisation signals are switched off</td>
-<td data-label="Why">So we can tell which games and words work and which do not</td>
 </tr>
 <tr>
 <td data-label="Third party">Google Firebase Installations</td>
@@ -153,39 +148,39 @@ footer a{color:var(--accent)}
 <td data-label="Why">To switch app features on or off without a new release</td>
 </tr>
 <tr>
-<td data-label="Third party">Google Play Billing</td>
-<td data-label="What it receives">When the app starts, it asks Google Play whether an earlier purchase needs to be restored. This release sells nothing (see the terms of use)</td>
-<td data-label="Why">To restore a purchase</td>
-</tr>
-<tr>
 <td data-label="Third party">Google Play (in-app updates)</td>
 <td data-label="What it receives">When the app opens, it asks Google Play whether a newer version of Skillish is available</td>
 <td data-label="Why">To offer an update</td>
 </tr>
-<tr>
-<td data-label="Third party">Google Play Games Services (optional, only when a grown-up turns it on)</td>
-<td data-label="What it receives">Sign-in with the Google account that is signed in to Google Play Games on the phone, and a saved game holding XP, level, coins, words learned and their progress, achievements, streaks, the avatar choices and owned items. Never the child's name</td>
-<td data-label="Why">To keep progress when the app moves to another phone</td>
-</tr>
 </tbody>
 </table></div>
-<p>Crash reports, analytics and the other Firebase and Google Play services are processed by Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
-<p>Also bundled with the code but switched off in this release:</p>
-<ul>
-<li><strong>RevenueCat</strong>: the purchase library includes it, but this release talks to Google Play Billing directly and never contacts RevenueCat.</li>
-</ul>
+<p>Crash reports and the other Firebase and Google Play services are processed by Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 <h2>Advertising</h2>
-<p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: it is not started, no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID or send ad-personalisation signals. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
+<p>The app shows <strong>no ads</strong> and contains no advertising library. The app's manifest removes the advertising-ID permission and the Android Ad Services permissions, so the advertising ID is not read. If that ever changes, we will update this policy and the Play Data safety form before the release that does it.</p>
 <h2>Children's privacy</h2>
 <p>Skillish is made for children, and we want parents to be able to see exactly what happens:</p>
 <ul>
 <li>We do not ask a child for, and the app does not send, a name, email address, phone number, home address, photo, voice recording or location.</li>
-<li>The only identifiers the app sends are the random ones listed above (the Firebase installation ID, the Analytics app-instance ID, the Firebase Authentication user ID, the random installation ID and the messaging token). They are used only to run the app: crash reports, usage counts, the word lists, messages and feature switches. They are never used for advertising or for profiling a child.</li>
-<li>Google Play Games is optional, sits behind the parental gate and signs in with the Google account already on the phone; it is for a grown-up to decide.</li>
+<li>The app sends no usage analytics: no screens, game actions, words, answers, scores, avatar choices, level, XP or streak leave the phone.</li>
+<li>The only identifiers the app sends are the random ones listed above (the Firebase installation ID, the Firebase Authentication user ID, the random installation ID and the messaging token). They are used only to run the app (crash reports, the word lists, messages and feature switches), never for advertising or for profiling a child.</li>
+<li>There is no sign-in with a Google account, no cloud save of your child's progress and nothing to buy.</li>
 </ul>
-<p>If you have a question about your child's data, email us (see below). The records the app creates on our side (the messaging record in Cloud Firestore and the Firebase Authentication user) contain no name, email or other contact detail and are keyed only by random IDs, so we cannot link them to a person or find them from an email address. Uninstalling the app stops them being used: the messaging token stops working and the app stops sending the random IDs. Data in Google Play Games can be deleted by the account holder in Google Play Games' own settings.</p>
+<h2>Data retention</h2>
+<p>We keep data only as long as it is needed to run the app, then it is deleted:</p>
+<ul>
+<li><strong>On the phone</strong>: until you use <strong>Reset this device</strong> or uninstall the app (Android backup copies are kept and deleted by Google under your account).</li>
+<li><strong>Crash reports</strong> (Firebase Crashlytics): Google keeps crash stack traces and their identifiers for 90 days, then deletes them (<a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>).</li>
+<li><strong>Firebase installation ID</strong> (used by Cloud Messaging and Remote Config) and the <strong>Firebase Authentication user</strong>: kept while the app is in use; when we delete them, Google removes them from its systems within 180 days. Google keeps the IP addresses logged by Firebase Authentication for a few weeks.</li>
+<li><strong>The messaging record in Cloud Firestore</strong>: kept while the app refreshes it; we delete records that have not been updated for 12 months.</li>
+<li><strong>Everything above that belongs to one installation</strong>: deleted on request, as described below.</li>
+</ul>
+<h2>Deleting your child's data</h2>
+<ul>
+<li><strong>In the app</strong>: <strong>Reset this device</strong> (Profile screen, behind the parental gate) erases the name, avatar and progress on the phone. Uninstalling the app does the same and stops the random IDs being used.</li>
+<li><strong>By email</strong>: write to <strong>steinbergsteinberg41@gmail.com</strong> with the subject "Delete my child's data" and we will delete the records we hold for your child's installation (the messaging record, the Firebase Authentication user and the Firebase installation ID) and confirm within 30 days. The records contain no name, email address or other contact detail, so we cannot search for them by your name or email: we will ask you for details that let us find them (for example the date the app was installed and the phone model), and we never ask for more than that. Crash reports are deleted automatically after 90 days.</li>
+</ul>
 <h2>Your rights</h2>
-<p>Use <strong>Reset this device</strong> in the app (behind the parental gate) or uninstall the app to erase everything it stored on the phone (a copy that Android's backup or phone-to-phone transfer made stays with that backup or new phone until it is deleted there). For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
+<p>You can ask us at any time what data the app has sent for your child, ask us to delete it (see above), or ask us to stop. Use <strong>Reset this device</strong> in the app (behind the parental gate) or uninstall the app to erase everything it stored on the phone (a copy that Android's backup or phone-to-phone transfer made stays with that backup or new phone until it is deleted there). For the crash data listed above, Google acts as our processor — see Google's privacy policy.</p>
 <h2>Changes</h2>
 <p>We may update this policy; the "last updated" date will change accordingly. We will describe a material change in the app's release notes before it takes effect.</p>
 <h2>Contact</h2>
