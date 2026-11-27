@@ -77,14 +77,14 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>NoteVault — Privacy Policy</h1>
-<p class="meta">Last updated: 25 November 2026 (phone-to-phone transfer disclosed, the per-install ID named, Google AdMob named, the bundled-but-unused Play Billing, RevenueCat and In-App Updates libraries named)</p>
-<p>NoteVault ("the app", "we") is a Markdown notes app that keeps your notes on your device. This policy says exactly what the app does and does not do with your data.</p>
+<p class="meta">Last updated: 27 November 2026 (Firebase crash reporting and usage counts now ship in the release: the fleet Firebase sentence added, Firebase Installations and the bundled-but-off Remote Config named, what Google receives spelled out, deletion by email added)</p>
+<p>NoteVault ("the app", "we") is a Markdown notes app that never uploads your notes. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
 <li><strong>Your notes are never uploaded; they leave the app only if you share them.</strong> They are kept in app-private storage on your device and are never uploaded to us or to anyone else. Android's phone-to-phone transfer can copy them to a new phone (see below).</li>
 <li><strong>No account.</strong> No login, no email, no profile.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your content with anyone.</li>
-<li><strong>The app does connect to the internet</strong> — only for crash reports and usage counts, which carry a random per-install ID. Section "What the app sends" lists every one of them. This version sells nothing: there is no in-app purchase.</li>
+<li><strong>The app does connect to the internet</strong> — only for crash reports and usage counts. The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID. Section "What the app sends" lists every one of them. This version sells nothing: there is no in-app purchase.</li>
 <li><strong>No ads.</strong> The app shows no advertising and does not use the advertising ID.</li>
 </ul>
 <h2>What is stored in the app</h2>
@@ -106,21 +106,32 @@ footer a{color:var(--accent)}
 <tbody>
 <tr>
 <td data-label="Third party">Google Firebase Crashlytics</td>
-<td data-label="What it receives">Crash stack traces, device model, OS version, app version</td>
-<td data-label="Why">So we can fix crashes</td>
+<td data-label="What it receives">Crash reports: the stack trace, device model, OS version, app version, and the random per-install ID</td>
+<td data-label="Why">So we can find and fix crashes</td>
 </tr>
 <tr>
-<td data-label="Third party">Google Firebase Analytics</td>
-<td data-label="What it receives">No events of our own; plus what Firebase records automatically for every app: an app-instance ID that resets when you reinstall, device model, OS version, app version and an approximate country derived from your IP address</td>
-<td data-label="Why">So we can tell which features are used</td>
+<td data-label="Third party">Google Analytics for Firebase (Firebase Analytics)</td>
+<td data-label="What it receives">Usage counts: the app events Firebase records automatically for every app (such as first open, session start and app update; the app logs no events of its own), device model, OS version, app version, an approximate country, and the random per-install ID</td>
+<td data-label="Why">So we can count how many people use the app, and on which devices and versions</td>
+</tr>
+<tr>
+<td data-label="Third party">Firebase Installations</td>
+<td data-label="What it receives">Creates the random per-install ID that Crashlytics and Analytics attach. It is not linked to your name, email or advertising ID, and reinstalling the app makes a new one</td>
+<td data-label="Why">So the crash reports and usage counts of one install can be grouped</td>
+</tr>
+<tr>
+<td data-label="Third party">All of the above</td>
+<td data-label="What it receives">The IP address of your phone, which Google sees whenever the app connects (Firebase derives the approximate country from it and does not give it to us)</td>
+<td data-label="Why">It is part of every internet connection</td>
 </tr>
 </tbody>
 </table></div>
-<p>No note title, text or tag ever appears in any of these.</p>
+<p>No note title, text or tag ever appears in any of these. Everything is sent encrypted (HTTPS).</p>
 <p>Also bundled with the code but not used in this release:</p>
 <ul>
 <li><strong>Google Play Billing and RevenueCat</strong> (purchase libraries): the app sells nothing, shows no purchase screen, starts no purchase and does not contact RevenueCat.</li>
 <li><strong>Google Play In-App Updates</strong>: the library is bundled, but this release never asks Google Play for an update and shows no update prompt.</li>
+<li><strong>Firebase Remote Config</strong>: bundled, switched off in this release. The app uses fixed built-in settings and never fetches anything from Remote Config.</li>
 </ul>
 <p>Crash reports and analytics are processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 <h2>Advertising</h2>
@@ -128,7 +139,7 @@ footer a{color:var(--accent)}
 <h2>Children</h2>
 <p>NoteVault is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
-<p>Everything you create is kept in the app on your device and never uploaded — delete it in the app at any time, or uninstall to erase it from this phone (a copy that Android's phone-to-phone transfer made on a new phone stays there until you delete it in the app on that phone). For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
+<p>Everything you create is kept in the app on your device and never uploaded — delete it in the app at any time, or uninstall to erase it from this phone (a copy that Android's phone-to-phone transfer made on a new phone stays there until you delete it in the app on that phone). For the crash reports and usage counts listed above, Google acts as our processor. To have them deleted, email us (see Contact) with your phone model and roughly when you used the app, and we will delete the matching data in our Firebase project. Uninstalling the app stops all sending. Google's privacy policy covers your rights with Google directly.</p>
 <h2>Changes</h2>
 <p>We may update this policy; the "last updated" date will change accordingly.</p>
 <h2>Contact</h2>
