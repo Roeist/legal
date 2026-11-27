@@ -77,12 +77,12 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>HabitMint — Privacy Policy</h1>
-<p class="meta">Last updated: 25 November 2026 (the bundled-but-unused RevenueCat library named)</p>
+<p class="meta">Last updated: 27 November 2026 (Firebase crash reporting and usage counts switched on)</p>
 <p>HabitMint ("the app", "we") is a habit tracker with streaks, statistics and reminders. This policy says exactly what the app does and does not do with your data, in the version you can download today.</p>
 <h2>The short version</h2>
 <ul>
 <li><strong>No account.</strong> No login, no email, no profile. The app never uploads your habits itself.</li>
-<li><strong>This version has no crash reporting and no usage statistics.</strong> The Google Firebase libraries are bundled with the code but are switched off: nothing is sent to Firebase.</li>
+<li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> Firebase Crashlytics sends crash reports and Firebase Analytics (Google Analytics for Firebase) sends usage counts; neither includes your habits or check-ins (details below).</li>
 <li><strong>The free version shows ads from Google AdMob</strong>, which may use your device's advertising ID. Premium removes the ads.</li>
 <li><strong>Purchases go through Google Play.</strong> We never see your payment details.</li>
 <li><strong>Android's backup and phone-to-phone transfer copy your habits</strong> like your other app data (see below).</li>
@@ -95,7 +95,7 @@ footer a{color:var(--accent)}
 </ul>
 <p>This data lives in the app's private storage as a plain database file. HabitMint keeps Android's automatic backup switched on: if backup is on for your phone, Android copies the app's data to your own Google account and can restore it to a new phone, and a phone-to-phone transfer (setting up a new phone from your old one) copies it directly. We never receive these copies. Delete a habit in the app at any time; uninstalling deletes the data on that phone, but a copy may remain in your Google account backup until Android replaces or removes it.</p>
 <h2>Permissions the app declares</h2>
-<p><code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (ads, Google Play purchases and update checks); <code>POST_NOTIFICATIONS</code> (the reminders you switch on); <code>SCHEDULE_EXACT_ALARM</code> ("Alarms &amp; reminders": if you allow it, reminders arrive on time; otherwise Android may deliver them a little later); <code>RECEIVE_BOOT_COMPLETED</code> (to re-arm your reminders after the phone restarts); <code>com.android.vending.BILLING</code> (Google Play purchases); the advertising-ID permission <code>com.google.android.gms.permission.AD_ID</code> and the Android Ad Services permissions (merged in by the Google Mobile Ads library for the ads in the free version); <code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code> and <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (merged in by Google libraries; the app runs no foreground service of its own). Reminders are alarms scheduled on your phone: the app receives no push messages.</p>
+<p><code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (crash reports and usage counts to Google Firebase, ads, Google Play purchases and update checks); <code>POST_NOTIFICATIONS</code> (the reminders you switch on); <code>SCHEDULE_EXACT_ALARM</code> ("Alarms &amp; reminders": if you allow it, reminders arrive on time; otherwise Android may deliver them a little later); <code>RECEIVE_BOOT_COMPLETED</code> (to re-arm your reminders after the phone restarts); <code>com.android.vending.BILLING</code> (Google Play purchases); the advertising-ID permission <code>com.google.android.gms.permission.AD_ID</code> and the Android Ad Services permissions (merged in by the Google Mobile Ads library for the ads in the free version); <code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code> and <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (merged in by Google libraries; the app runs no foreground service of its own). Reminders are alarms scheduled on your phone: the app receives no push messages.</p>
 <h2>Third parties</h2>
 <div class="tw"><table>
 <thead>
@@ -127,18 +127,33 @@ footer a{color:var(--accent)}
 <td data-label="Why">To offer you an update</td>
 </tr>
 <tr>
-<td data-label="Third party">Google Firebase (Crashlytics, Analytics, Installations, Remote Config)</td>
-<td data-label="What it receives"><strong>Nothing in this version.</strong> The libraries are bundled with the code but switched off; the app uses fixed built-in settings</td>
+<td data-label="Third party">Firebase Crashlytics (Google Firebase)</td>
+<td data-label="What it receives">When the app crashes: the crash report (stack trace, device model, Android version, app version, time of the crash) with the random per-install ID, and the IP address the report is sent from</td>
+<td data-label="Why">To find and fix crashes</td>
+</tr>
+<tr>
+<td data-label="Third party">Firebase Analytics (Google Analytics for Firebase)</td>
+<td data-label="What it receives">Usage counts: which screens and features are used (app events such as opening the app or adding a habit, never the habit's name), with the random per-install ID, device model, Android version, app version and the country derived from the IP address</td>
+<td data-label="Why">To see which features people use and improve the app</td>
+</tr>
+<tr>
+<td data-label="Third party">Firebase Installations</td>
+<td data-label="What it receives">Creates the random per-install ID used by Crashlytics and Analytics; it is not linked to your name, email or Google account and is discarded when you uninstall the app</td>
+<td data-label="Why">Needed by Crashlytics and Analytics</td>
+</tr>
+<tr>
+<td data-label="Third party">Firebase Remote Config</td>
+<td data-label="What it receives"><strong>Nothing: bundled, switched off in this release.</strong> The app uses fixed built-in settings and never fetches remote settings</td>
 <td data-label="Why">—</td>
 </tr>
 </tbody>
 </table></div>
-<p>No habit name, check-in or reminder time is ever sent to any of these. AdMob and Google Play are operated by Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a>; see also <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</p>
-<p>If a future version switches crash reporting or usage statistics on, this policy, the store listing and the Play Data safety form will say so before that version ships.</p>
+<p>No habit name, check-in or reminder time is ever sent to any of these. Firebase, AdMob and Google Play are operated by Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a>; see also <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</p>
+<p>Data sent to Firebase is encrypted in transit (HTTPS) and kept by Google for its retention periods (crash reports for 90 days; usage counts for the retention period set in Google Analytics, at most 14 months).</p>
 <h2>Children</h2>
 <p>HabitMint is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
-<p>Your habits are in the app on your device (and in your own Google account backup, if backup is on): delete them in the app at any time. You can reset your advertising ID or turn off ad personalisation in your Android settings. For data held by Google (ads, purchases) see Google's privacy policy. For any question or request, email us at the address below.</p>
+<p>Your habits are in the app on your device (and in your own Google account backup, if backup is on): delete them in the app at any time. You can reset your advertising ID or turn off ad personalisation in your Android settings. To have the crash reports and usage counts linked to your install deleted, email us at the address below and we will ask Firebase to delete them; uninstalling the app also discards the per-install ID. For data held by Google (ads, purchases) see Google's privacy policy. For any question or request, email us at the address below.</p>
 <h2>Changes</h2>
 <p>We may update this policy; the "last updated" date will change accordingly.</p>
 <h2>Contact</h2>
