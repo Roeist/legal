@@ -77,28 +77,37 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>LocalPerks — Privacy Policy</h1>
-<p class="meta">Last updated: 25 November 2026 (fleet Firebase line; on-device wording names Android's phone-to-phone transfer; SDK rows: Google Play services location, Firebase Installations, the bundled-but-off Remote Config library and Google AdMob named)</p>
+<p class="meta">Last updated: 28 November 2026 (ads are on: one non-personalized banner with Google's consent message and a "Privacy options" entry; the one-time "Remove ads" purchase through Google Play Billing; Backup &amp; restore to a file you choose; SDK rows: Google AdMob, Google User Messaging Platform, Google Play Billing, the bundled-but-off RevenueCat library)</p>
 <p>LocalPerks ("the app", "we") shows sample local deals sorted by distance and keeps your favourites on your device. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
-<li><strong>Your location and favourites are not uploaded.</strong> Your position is read on your phone and never stored; your favourites and settings are kept in app-private storage on your phone and are never uploaded to us or to anyone else, although Android's phone-to-phone transfer can copy them to a new phone.</li>
+<li><strong>Your location and favourites are not uploaded to us.</strong> Your position is read on your phone and never stored; your favourites and settings are kept in app-private storage on your phone and are never uploaded to us or to anyone else, although Android's phone-to-phone transfer can copy them to a new phone, and a backup file you create yourself goes wherever you choose to save it.</li>
 <li><strong>No account.</strong> No login, no email, no profile.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your content with anyone.</li>
-<li><strong>The app does connect to the internet</strong> — not for your content: only for crash reports, usage counts and the Google services listed below. The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID. Section "What the app sends" lists every one of them.</li>
-<li><strong>No ads.</strong> The app shows no advertising and does not use the advertising ID.</li>
+<li><strong>The app does connect to the internet</strong> — not for your content: for crash reports, usage counts, one banner ad and the Google services listed below. The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID. Section "What the app sends" lists every one of them.</li>
+<li><strong>One banner ad, non-personalized.</strong> The Feed shows one banner ad from Google AdMob. It is never personalized: the advertising ID is used only to limit how often an ad repeats, to count ads and to prevent ad fraud. The one-time <strong>Remove ads</strong> purchase removes it.</li>
 </ul>
 <h2>What is stored on your device</h2>
 <ul>
 <li>The deals you mark as favourite.</li>
 <li>Your settings.</li>
+<li>Whether you bought "Remove ads" (a cached copy of what Google Play reports, so ads stay off while you are offline).</li>
 </ul>
-<p>This data lives in local, app-private storage. Android's cloud backup is switched off for this app, so it is not copied to your Google account. Android's phone-to-phone transfer (when you set up a new phone from this one) can still copy it to the new phone. Uninstalling the app deletes it from this phone. We have no copy and cannot recover it.</p>
+<p>This data lives in local, app-private storage. Android's cloud backup is switched off for this app, so it is not copied to your Google account by Android. Android's phone-to-phone transfer (when you set up a new phone from this one) can still copy it to the new phone. Uninstalling the app deletes it from this phone. We have no copy and cannot recover it.</p>
+<h2>Backup &amp; restore (a file you choose)</h2>
+<p>In <strong>Settings → Backup &amp; restore</strong> you can save your favourites and settings to a file, and later restore them on this or another phone.</p>
+<ul>
+<li>The app opens <strong>Android's own file picker</strong>, and you decide where the file goes: for example your own Google Drive, a folder on the phone, or another storage app. The app has no Google account access, asks for no storage permission and talks to no server of ours: it writes only the one file you picked.</li>
+<li>The file contains your favourite deals (the built-in deal IDs and when you added them) and your settings (radius, miles or kilometres, sort order, categories shown). It never contains your location or your purchase.</li>
+<li>Once saved, the file is handled by the place you chose (for Google Drive, under Google's terms and privacy policy). We never receive it. You can delete it there at any time.</li>
+<li>Restoring checks the whole file first and asks before it replaces your current favourites and settings; a file that is not a LocalPerks backup changes nothing.</li>
+</ul>
 <h2>Device features the app uses</h2>
 <ul>
-<li><strong>Location</strong> (only if you allow it) — read on your device to sort deals by distance. The app reads your position through Google Play services' location service on your phone. The app never stores your position and never uploads it.</li>
+<li><strong>Location</strong> (only if you allow it) — read on your device to sort deals by distance. The app reads your position through Google Play services' location service on your phone. The app never stores your position and never uploads it, and no ad request includes it.</li>
 </ul>
 <h2>What the app sends</h2>
-<p>The release build declares these permissions: <code>ACCESS_FINE_LOCATION</code> and <code>ACCESS_COARSE_LOCATION</code> (to sort deals by distance, on your device); <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (used by Firebase Analytics to record which store the app was installed from). It does <strong>not</strong> declare the advertising-ID permission. Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
+<p>The release build declares these permissions: <code>ACCESS_FINE_LOCATION</code> and <code>ACCESS_COARSE_LOCATION</code> (to sort deals by distance, on your device); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>BILLING</code> (<code>com.android.vending.BILLING</code>, so Google Play can sell the "Remove ads" purchase); <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (used by Firebase Analytics to record which store the app was installed from); <code>AD_ID</code> (<code>com.google.android.gms.permission.AD_ID</code>, merged in by the Google Mobile Ads SDK: the advertising ID, used only for frequency capping, ad measurement and fraud prevention). It does <strong>not</strong> declare the Android Ad Services (Privacy Sandbox) permissions. Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -123,17 +132,36 @@ footer a{color:var(--accent)}
 <td data-label="What it receives">The random per-install ID itself (a Firebase installation ID) and the app's Firebase project identifiers, so the services above can tell installations apart</td>
 <td data-label="Why">Needed by Crashlytics and Analytics</td>
 </tr>
+<tr>
+<td data-label="Third party">Google AdMob (Google Mobile Ads SDK)</td>
+<td data-label="What it receives">Only for users who have not bought "Remove ads", and only after the consent step below allows ads: an ad request for one banner, marked non-personalized, with the device's IP address (from which Google derives an approximate location), device and app information (model, OS version, language, app ID), the device's advertising ID and an app-set ID (used only for frequency capping, ad measurement and fraud prevention - never to personalize the ad), and how you interact with the ad (seen, tapped)</td>
+<td data-label="Why">To show one non-personalized banner, count it and prevent ad fraud</td>
+</tr>
+<tr>
+<td data-label="Third party">Google User Messaging Platform (UMP)</td>
+<td data-label="What it receives">Where the law requires a consent message (for example in the European Economic Area, the UK and Switzerland): your answer to Google's consent message, the device's IP address and app information</td>
+<td data-label="Why">To ask for, store and respect your ad-consent choice</td>
+</tr>
+<tr>
+<td data-label="Third party">Google Play Billing</td>
+<td data-label="What it receives">Your "Remove ads" purchase, handled entirely by Google Play — we never see your payment details</td>
+<td data-label="Why">To sell and restore the one-time "Remove ads"</td>
+</tr>
 </tbody>
 </table></div>
 <p>Your location never appears in any of these.</p>
-<p>Crash reports and analytics are processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
-<p>The Google Firebase Remote Config library is also bundled with the code, but it is switched off in this release: the app uses fixed built-in settings, reads no remote settings and does not contact the Remote Config service.</p>
+<p>Crash reports and analytics are processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. How Google uses data from its ad services: https://policies.google.com/technologies/partner-sites</p>
+<p>The Google Firebase Remote Config library is also bundled with the code, but it is switched off in this release: the app uses fixed built-in settings, reads no remote settings and does not contact the Remote Config service. The <strong>RevenueCat</strong> purchase library is also bundled with the code (it comes with the app's billing component), but it is switched off in this release: the app never configures it, and it contacts no RevenueCat server — purchases go through Google Play Billing only.</p>
 <h2>Advertising</h2>
-<p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
+<p>The free version shows <strong>one banner ad</strong>, on the Feed. It never appears on the Redeem screen (with the QR code), in Settings, or anywhere else, and there are no full-screen, video or "rewarded" ads. <strong>The one-time "Remove ads" purchase removes it</strong> for good on your Google account (restore it on a new phone with <strong>Settings → Restore purchase</strong>).</p>
+<p>The ads are <strong>non-personalized only</strong>: every ad request asks Google for non-personalized ads, whatever you answer in the consent message, so the ad you see is chosen from the app and general context (such as your approximate location and language), not from a profile of you. Ads are limited to content rated for a general audience with parental guidance (PG). The Google Mobile Ads SDK can read the device's advertising ID, only to limit how often an ad repeats, to count ads and to prevent ad fraud - never to personalize them. You can reset or delete your advertising ID in Android's settings (Settings → Privacy → Ads, or Settings → Google → Ads). The Android Ad Services (Privacy Sandbox Topics and attribution) permissions the bundled libraries would add are removed from the app, and Firebase Analytics is configured not to collect the advertising ID or send ad-personalization signals.</p>
+<p><strong>Consent.</strong> Before any ad is requested, the app shows Google's consent message where the law requires it (for example in the European Economic Area, the UK and Switzerland), through Google's User Messaging Platform. No ad is requested until it says ads may be shown. You can change your answer at any time in <strong>Settings → Privacy options</strong> (the entry appears where the consent message applies).</p>
+<h2>Purchases</h2>
+<p>"Remove ads" is a one-time purchase sold through Google Play. Google Play processes the payment; we never see your card or account details. The app stores only whether the purchase is active, and asks Google Play again when you tap <strong>Restore purchase</strong>. The price is the one Google Play shows you before you pay. See the terms of use: https://roeist.github.io/legal/localperks/terms/</p>
 <h2>Children</h2>
 <p>LocalPerks is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
-<p>Your favourites and settings are kept on your phone (and on a new phone if Android's phone-to-phone transfer copied them) — remove a favourite in the app at any time, or uninstall the app to delete them from this phone. For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
+<p>Your favourites and settings are kept on your phone (and on a new phone if Android's phone-to-phone transfer copied them, or in a backup file you saved yourself) — remove a favourite in the app at any time, delete a backup file where you saved it, or uninstall the app to delete them from this phone. For the crash, analytics and advertising data listed above, Google acts as the processor or as an independent controller for its ad services — see Google's privacy policy for access and deletion requests. Change your ad-consent choice in <strong>Settings → Privacy options</strong>.</p>
 <h2>Changes</h2>
 <p>We may update this policy; the "last updated" date will change accordingly.</p>
 <h2>Contact</h2>
