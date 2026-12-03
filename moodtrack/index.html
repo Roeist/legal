@@ -77,7 +77,7 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>MoodTrack — Privacy Policy</h1>
-<p class="meta">Last updated: 25 November 2026 (exact Firebase disclosure, entries described as never uploaded, Firebase Installations named, the bundled-but-off Remote Config library named)</p>
+<p class="meta">Last updated: 3 December 2026 (analytics only after consent in the EEA, the UK and Switzerland; Google User Messaging Platform named; Settings -&gt; Privacy options)</p>
 <p>MoodTrack ("the app", "we") is built privacy-first: your mood diary is kept encrypted in the app and is never uploaded. This policy says exactly what the app does and does not do with your data, including the parts that are less flattering.</p>
 <h2>The short version</h2>
 <ul>
@@ -85,6 +85,7 @@ footer a{color:var(--accent)}
 <li><strong>We do not require an account.</strong> No login, no email, no profile.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your entries with anyone.</li>
 <li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> Not for your entries; it also connects to the internet for purchases. Section "What the app sends" lists every one of them.</li>
+<li><strong>In the EEA, the UK and Switzerland, analytics run only after your consent.</strong> You can change your answer at any time in Settings → Privacy options.</li>
 </ul>
 <h2>What is stored on your device only (never transmitted)</h2>
 <ul>
@@ -140,6 +141,8 @@ footer a{color:var(--accent)}
 <p><strong>No rating, journal text, tag, date or entry id ever appears in any of these.</strong> MoodTrack's own diary events are bare names, and an automated test in our build (<code>AnalyticsSafetyTest</code>) fails the build if anything is ever attached to them; <code>activation_completed</code> carries only the fixed word <code>first_mood_saved</code> (<code>FunnelAnalyticsTest</code> checks it). The screen, button and error events carry only the fixed names above, and they are built so they cannot describe your diary: Save is reported as the same <code>entry_save</code> whatever you rated, the slider, the text fields and the tags are not reported at all, opening a day never says which day, and nothing on Insights (your trend or what lifts or lowers your mood) is reported. <strong>The "Get help now" page records nothing at all</strong> - not that you opened it, not how you got there (including the line shown after a low rating), and not a tap on any helpline. Another automated test (<code>AnalyticsPrivacyGuardTest</code>) fails if any of these events carries anything but those fixed names, or if the help page ever gains an analytics call. No log line in the app prints your entries either.</p>
 <p>We never receive your payment card details; those are handled solely by Google.</p>
 <p>The Google Firebase Remote Config library is also bundled with the code, but it is switched off in this release: the app uses fixed built-in settings, reads no remote settings and does not contact the Remote Config service.</p>
+<h2>Consent (EEA, UK and Switzerland)</h2>
+<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform, a Google library bundled with the app, which contacts Google to learn whether a form is needed where you are and to load it). Until you answer, the analytics events listed above wait on your phone and are not sent. If you agree, they are sent as described. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID. Whatever you answer, MoodTrack never allows ad personalization. You can change your answer at any time in <strong>Settings → Privacy options</strong> (the row appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
 <h2>What the app never touches</h2>
 <p>No camera. No microphone. No location. No contacts. No access to any other app's data.</p>
 <h2>Advertising</h2>
