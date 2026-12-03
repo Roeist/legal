@@ -77,7 +77,7 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>SleepCycleAI — Privacy Policy</h1>
-<p class="meta">Last updated: 25 November 2026 (exact Firebase disclosure, every permission the app's own manifest declares listed with its purpose, Firebase Installations named, the bundled-but-off Remote Config library named)</p>
+<p class="meta">Last updated: 3 December 2026 (analytics only after consent in the EEA, the UK and Switzerland; Google User Messaging Platform named; Settings -&gt; Privacy options)</p>
 <p>SleepCycleAI ("the app", "we") is built privacy-first: your sleep log is kept on your device and never uploaded. This policy says exactly what the app does and does not do with your data, including the parts that are less flattering.</p>
 <h2>The short version</h2>
 <ul>
@@ -85,6 +85,7 @@ footer a{color:var(--accent)}
 <li><strong>We do not require an account.</strong> No login, no email, no profile.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your sleep log with anyone.</li>
 <li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> Not for your sleep data; it also connects to the internet for purchases. Section "What the app sends" lists every one of them.</li>
+<li><strong>In the EEA, the UK and Switzerland, analytics run only after your consent.</strong> You can change your answer at any time in Settings → Privacy options.</li>
 </ul>
 <h2>What is stored on your device (never uploaded)</h2>
 <ul>
@@ -153,6 +154,8 @@ footer a{color:var(--accent)}
 <p>The Google Firebase Remote Config library is also bundled with the code, but it is switched off in this release: the app uses fixed built-in settings, reads no remote settings and does not contact the Remote Config service.</p>
 <h2>Alarms and notifications</h2>
 <p>The smart alarm needs to schedule an exact alarm, hold a wake lock so it can ring, restart itself after your phone reboots, post a notification when it fires and show the ringing screen over the lock screen. That is why the app requests the exact-alarm, wake-lock, boot-completed, notification and full-screen-notification permissions. So that the alarm also survives a restart during the night before you unlock the phone, the time of the next alarm (only that time — no sleep data) is kept in the part of the app's private storage that is readable before the first unlock. Sleep sounds keep playing with the screen off through a media-playback foreground service, which shows a "sleep sound is playing" notification while it runs; the same service plays your alarm sound when the alarm goes off, until you dismiss or snooze it (at most 10 minutes). Nothing about the alarm or the sounds is sent anywhere.</p>
+<h2>Consent (EEA, UK and Switzerland)</h2>
+<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform, a Google library bundled with the app, which contacts Google to learn whether a form is needed where you are and to load it). Until you answer, the analytics events listed above wait on your phone and are not sent. If you agree, they are sent as described. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID. Whatever you answer, SleepCycleAI never allows ad personalization. You can change your answer at any time in <strong>Settings → Privacy options</strong> (the row appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
 <h2>Advertising</h2>
 <p>The Google Mobile Ads SDK ships inside the app but advertising is <strong>switched off</strong> in this release, so no ad is requested and no ad is shown. The app does <strong>not</strong> use the advertising ID: the advertising-ID permissions the bundled libraries would add are removed from the app, and Firebase Analytics is configured not to collect the advertising ID or send ad-personalization signals. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
 <h2>Not a medical device</h2>
