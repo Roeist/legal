@@ -25,7 +25,7 @@ CONTACT_EMAIL="steinbergsteinberg41@gmail.com"
 
 # slug|Directory name (under $APPS_ROOT)|Display name
 APPS=(
-  "sleepcycleai|SleepCycleAI|SleepCycleAI"
+  "sleepcycleai|SleepCycleAI|Nightcount"
   "moodtrack|MoodTrack|MoodTrack"
   "cycleluna|CycleLuna|CycleLuna"
   "linguasprint|LinguaSprint|LinguaSprint"
