@@ -77,7 +77,7 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>EventRadar — Privacy Policy</h1>
-<p class="meta">Last updated: 25 November 2026 (phone-to-phone copy kept after uninstall, Google Play services location named)</p>
+<p class="meta">Last updated: 28 November 2026 (non-personalized ads only, Google's consent message before ads and analytics, the Privacy options entry, no advertising ID)</p>
 <p>EventRadar ("the app", "we") shows events from a built-in list of sample events, sorted by distance from you, and keeps the events you save on your device. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
@@ -85,7 +85,7 @@ footer a{color:var(--accent)}
 <li><strong>No account.</strong> No login, no email, no profile.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your content with anyone.</li>
 <li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> It also connects to the internet to show ads, and for the Google services listed below. Section "What the app sends" lists every one of them.</li>
-<li><strong>The app shows ads from Google AdMob</strong>, which uses your device's advertising ID. Section "Advertising" explains it and how to limit it.</li>
+<li><strong>The app shows non-personalized banner ads from Google AdMob</strong> and does not use your device's advertising ID. Where the law requires it (the EEA, the UK and Switzerland), Google's consent message asks you before any ad is requested or any usage count is sent, and Settings &gt; Privacy options lets you change your answer. Sections "Consent" and "Advertising" explain it.</li>
 </ul>
 <h2>What is stored in the app</h2>
 <ul>
@@ -99,7 +99,7 @@ footer a{color:var(--accent)}
 <li><strong>Location</strong> (only if you allow it) — read on your device to sort events by distance. The app reads your position through Google Play services' location service on your phone. Only the last known location is kept, in the app (see above); the app never uploads it.</li>
 </ul>
 <h2>What the app sends</h2>
-<p>The release build declares these permissions: <code>ACCESS_ADSERVICES_AD_ID</code>, <code>ACCESS_ADSERVICES_ATTRIBUTION</code> and <code>ACCESS_ADSERVICES_TOPICS</code> (Android's Privacy Sandbox ad APIs, used by Google AdMob); <code>ACCESS_FINE_LOCATION</code> and <code>ACCESS_COARSE_LOCATION</code> (to sort events by distance, on your device); <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>POST_NOTIFICATIONS</code> (to show the reminders you switch on); <code>RECEIVE_BOOT_COMPLETED</code> (to re-arm your reminders after the phone restarts); <code>SCHEDULE_EXACT_ALARM</code> ("Alarms &amp; reminders": only if you allow it, your event reminders arrive exactly on time; it schedules alarms on your device and sends nothing); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>com.android.vending.BILLING</code> (merged in by the bundled Google Play Billing library; this release offers no purchase); <code>com.google.android.c2dm.permission.RECEIVE</code> (merged in by the bundled Firebase Cloud Messaging library; see the table); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (used by Firebase Analytics to record which store the app was installed from); <code>com.google.android.gms.permission.AD_ID</code> (advertising ID, used by Google AdMob). Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
+<p>The release build declares these permissions: <code>ACCESS_FINE_LOCATION</code> and <code>ACCESS_COARSE_LOCATION</code> (to sort events by distance, on your device); <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>POST_NOTIFICATIONS</code> (to show the reminders you switch on); <code>RECEIVE_BOOT_COMPLETED</code> (to re-arm your reminders after the phone restarts); <code>SCHEDULE_EXACT_ALARM</code> ("Alarms &amp; reminders": only if you allow it, your event reminders arrive exactly on time; it schedules alarms on your device and sends nothing); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>com.android.vending.BILLING</code> (merged in by the bundled Google Play Billing library; this release offers no purchase); <code>com.google.android.c2dm.permission.RECEIVE</code> (merged in by the bundled Firebase Cloud Messaging library; see the table); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (used by Firebase Analytics to record which store the app was installed from). The advertising ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and Android's Privacy Sandbox ad permissions (<code>ACCESS_ADSERVICES_AD_ID</code>, <code>ACCESS_ADSERVICES_ATTRIBUTION</code>, <code>ACCESS_ADSERVICES_TOPICS</code>) are removed from the app, so it cannot read the advertising ID. Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -126,8 +126,13 @@ footer a{color:var(--accent)}
 </tr>
 <tr>
 <td data-label="Third party">Google AdMob (Google Mobile Ads SDK)</td>
-<td data-label="What it receives">Your device's advertising ID (or Android's Ad Services IDs), IP address, device model, OS version, app version and how you interact with ads</td>
-<td data-label="Why">To request and show ads and measure them</td>
+<td data-label="What it receives">Only after the consent step below: IP address, device model, OS version, app version, device identifiers other than the advertising ID (such as Android's app set ID) and how you interact with ads; never your advertising ID, your location or your saved events</td>
+<td data-label="Why">To request and show non-personalized ads and measure them</td>
+</tr>
+<tr>
+<td data-label="Third party">Google User Messaging Platform (Google's consent message)</td>
+<td data-label="What it receives">Your consent answer, IP address (to tell whether you are in a region that requires consent), device model and app version</td>
+<td data-label="Why">To ask for, store and honour your ad consent</td>
 </tr>
 <tr>
 <td data-label="Third party">Google Firebase Cloud Messaging</td>
@@ -143,8 +148,16 @@ footer a{color:var(--accent)}
 <li><strong>Google Firebase Remote Config</strong>: the app uses fixed built-in settings, reads no remote settings and does not contact the Remote Config service.</li>
 <li><strong>Google Play Billing and RevenueCat</strong> (purchase libraries): the app sells nothing, shows no purchase screen, starts no purchase and does not contact RevenueCat.</li>
 </ul>
+<h2>Consent</h2>
+<p>Each time you open the app, it asks Google's consent service (Google User Messaging Platform) whether your region needs your consent. Until that answer is known, Firebase Analytics stores no identifier and sends no usage count: they are held in the app's memory and sent once the answer is in. Outside the EEA, the UK and Switzerland no form is shown and the app goes on as usual. In the EEA, the UK and Switzerland, Google's consent message asks you first; if you do not consent, Firebase Analytics stores no identifier (Google may still receive cookieless, ID-free pings) and no personalized advertising signal is ever allowed. You can change your answer at any time in <strong>Settings &gt; Privacy options</strong> (shown where the consent message applies).</p>
 <h2>Advertising</h2>
-<p>The app <strong>shows banner ads</strong> from Google AdMob (Google Mobile Ads SDK). To request, show and measure them, AdMob receives the data listed in the table above, including your device's advertising ID (or Android's Ad Services IDs). You can reset or delete your advertising ID, or opt out of ads personalisation, in your phone's settings (Settings &gt; Privacy &gt; Ads, or Settings &gt; Google &gt; Ads, depending on the device). Your location and your saved events are never given to the ad network.</p>
+<p>The app <strong>shows banner ads</strong> from Google AdMob (Google Mobile Ads SDK), on the Discover list and on an event's detail screen only. It shows no full-screen ads.</p>
+<ul>
+<li><strong>Non-personalized only.</strong> Every ad request asks for non-personalized ads, so the ads are not based on your interests or on other apps you use; the ad content ceiling is PG (parental guidance), so no teen- or mature-rated ads are requested.</li>
+<li><strong>No advertising ID.</strong> The app removes the advertising ID permission, so neither the app nor AdMob can read it.</li>
+<li><strong>Consent first.</strong> Where the law requires it (the EEA, the UK and Switzerland), Google's consent message (Google User Messaging Platform) asks you when you open the app, and no ad is requested before you answer. You can change your answer at any time in <strong>Settings &gt; Privacy options</strong> (shown where the consent message applies).</li>
+<li>Your location and your saved events are never given to the ad network.</li>
+</ul>
 <h2>Children</h2>
 <p>EventRadar is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
