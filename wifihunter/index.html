@@ -77,13 +77,14 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>WifiHunter — Privacy Policy</h1>
-<p class="meta">Last updated: 25 November 2026 (phone-to-phone copy kept after uninstall, Google Play services location named)</p>
+<p class="meta">Last updated: 5 December 2026 (analytics only after consent in the EEA, the UK and Switzerland; Google User Messaging Platform named; Privacy options)</p>
 <p>WifiHunter ("the app", "we") keeps a personal log of Wi-Fi spots with speed tests and shows them by distance, on your device. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
 <li><strong>Your saved spots are never uploaded.</strong> They are kept in app-private storage on your device and are never uploaded to us or to anyone else. Android's phone-to-phone transfer can copy them to a new phone (see below).</li>
 <li><strong>No account.</strong> No login, no email, no profile.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your content with anyone.</li>
+<li><strong>In the EEA, the UK and Switzerland, analytics run only after your consent.</strong> You can change your answer at any time in Privacy options, under the Privacy row in Settings.</li>
 <li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> It also connects to the internet for the speed test, the map and the optional Pro purchase. Section "What the app sends" lists every one of them.</li>
 <li><strong>No ads.</strong> The app shows no advertising and does not use the advertising ID.</li>
 </ul>
@@ -149,6 +150,8 @@ footer a{color:var(--accent)}
 <li><strong>Google Cloud Firestore and Firebase Authentication</strong>: a shared spot database is not part of this release; the app creates no account, signs nothing in and stores no spot in the cloud.</li>
 <li><strong>Google Play In-App Updates</strong>: the library is bundled, but this release never asks Google Play for an update.</li>
 </ul>
+<h2>Consent (EEA, UK and Switzerland)</h2>
+<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform, a Google library bundled with the app, which contacts Google to learn whether a form is needed where you are and to load it). Until you answer, the analytics events listed above wait on your phone and are not sent. If you agree, they are sent as described. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID. Whatever you answer, WifiHunter never allows ad personalization. You can change your answer at any time in <strong>Privacy options</strong>, right under the Privacy row in Settings ("More info") (the row appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
 <h2>Advertising</h2>
 <p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
 <h2>Children</h2>
