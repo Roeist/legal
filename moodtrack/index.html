@@ -77,7 +77,7 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>MoodTrack — Privacy Policy</h1>
-<p class="meta">Last updated: 3 December 2026 (analytics only after consent in the EEA, the UK and Switzerland; Google User Messaging Platform named; Settings -&gt; Privacy options)</p>
+<p class="meta">Last updated: 7 December 2026 (phone-to-phone transfer explained; analytics only after consent in the EEA, the UK and Switzerland; Google User Messaging Platform named; Settings -&gt; Privacy options)</p>
 <p>MoodTrack ("the app", "we") is built privacy-first: your mood diary is kept encrypted in the app and is never uploaded. This policy says exactly what the app does and does not do with your data, including the parts that are less flattering.</p>
 <h2>The short version</h2>
 <ul>
@@ -87,13 +87,14 @@ footer a{color:var(--accent)}
 <li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> Not for your entries; it also connects to the internet for purchases. Section "What the app sends" lists every one of them.</li>
 <li><strong>In the EEA, the UK and Switzerland, analytics run only after your consent.</strong> You can change your answer at any time in Settings → Privacy options.</li>
 </ul>
-<h2>What is stored on your device only (never transmitted)</h2>
+<h2>What is stored on your device (never sent to us)</h2>
 <ul>
 <li>Your mood ratings, notes and tags — held in <strong>encrypted, app-private storage</strong> and, if you turn it on, behind an app lock.</li>
 </ul>
 <p><strong>How it is stored, precisely.</strong> On <strong>Android</strong> — the version distributed on Google Play — your diary is kept in a SQLite database (<code>moodtrack.db</code>) that is <strong>encrypted at rest with SQLCipher</strong>. Every database page is encrypted. The key is a per-install random passphrase generated on your device and held in the Android Keystore-backed secure store; it is never transmitted and we never see it. If your device's keystore cannot return the key, the app tells you and offers a retry — it never silently rotates the key, because that would destroy your entries.</p>
 <p>The app lock (fingerprint / face / device PIN) is an additional, separate gate on the <strong>screen</strong>. The encryption above does not depend on it and applies whether or not you enable it.</p>
-<p>Uninstalling the app permanently deletes this data. We have no copy and cannot recover it.</p>
+<p>Uninstalling the app permanently deletes this data from that phone. We have no copy and cannot recover it.</p>
+<p><strong>Moving to a new phone.</strong> On Android 12 and later, a phone-to-phone (device-to-device) transfer that *you* start when setting up a new phone can copy the app's data, including the encrypted diary file, to your new phone. That copy goes directly between your two phones; it never passes through us. A copy made by such a transfer stays on the new phone until you uninstall the app there. MoodTrack does not use cloud backup.</p>
 <p>The "Share encrypted diary file" action in Settings hands out a byte-for-byte copy of that same SQLCipher-encrypted database file, so it is still encrypted after it leaves the app. It leaves only through your device's share sheet, to whichever app or person you choose. We never see it. <strong>It is not a backup</strong>: the key stays in the keystore of the install that produced the file, MoodTrack has no import or restore screen, and nothing — not MoodTrack on another phone, not MoodTrack after a reinstall, not us — can open it.</p>
 <h2>What the app sends</h2>
 <p>MoodTrack itself declares one permission: <code>USE_BIOMETRIC</code>, for the app lock (the AndroidX biometric library adds <code>USE_FINGERPRINT</code> alongside it for older Android versions). Everything else in the Play Data safety form comes from the libraries below, which merge the following into the final app: <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>; <code>com.android.vending.BILLING</code> and <code>com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE</code>, which Firebase Analytics uses to record which store the app was installed from; and <code>WAKE_LOCK</code> and <code>FOREGROUND_SERVICE</code> — we run no foreground service of our own. Here is each one and what it is for:</p>
@@ -150,7 +151,7 @@ footer a{color:var(--accent)}
 <h2>Children</h2>
 <p>MoodTrack is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
-<p>Your entries are stored only on your device. You can edit today's entry in the app at any time, and you can delete any day's entry from the app: open the day from the Timeline and tap "Delete entry" (a confirmation follows; there is no undo). A deleted entry is removed from the encrypted database on your device immediately, and we hold no copy of it. Past days are otherwise shown read-only. Uninstalling the app erases every entry permanently, and we hold no copy. For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
+<p>Your entries are stored on your device and are never sent to us (a phone-to-phone transfer you start can copy them to your new phone, see above). You can edit today's entry in the app at any time, and you can delete any day's entry from the app: open the day from the Timeline and tap "Delete entry" (a confirmation follows; there is no undo). A deleted entry is removed from the encrypted database on your device immediately, and we hold no copy of it. Past days are otherwise shown read-only. Uninstalling the app erases every entry on that phone permanently, and we hold no copy. For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
 <h2>Terms of Use</h2>
 <p>Buying PRO is covered by the Terms of Use: https://roeist.github.io/legal/moodtrack/terms/</p>
 <h2>Changes</h2>
