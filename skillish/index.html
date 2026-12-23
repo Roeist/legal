@@ -77,11 +77,11 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>Skillish — Privacy Policy</h1>
-<p class="meta">Last updated: 27 November 2026</p>
+<p class="meta">Last updated: 9 December 2026</p>
 <p>Skillish ("the app", "we") is a vocabulary game for young children: picture word cards, memory games, stars, missions and a dress-up avatar. Because children use it, this policy is written for <strong>parents and guardians</strong>. It says exactly what the app does and does not do with data, including the parts that use the internet.</p>
 <h2>The short version</h2>
 <ul>
-<li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> In Skillish, "usage counts" means only the app-session start events that Firebase Crashlytics uses to work out how often the app crashes. The app contains <strong>no analytics library</strong>: it does not record which screens your child opens, which words they play, their answers, scores or avatar choices. Section "What the app sends" lists every service the app talks to and what each one receives.</li>
+<li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> In Skillish, "usage counts" means two things: the app-session start events that Firebase Crashlytics uses to work out how often the app crashes, and, in the Android app only, <strong>Google Analytics for Firebase usage events</strong>: which screens are opened, which buttons and game steps are tapped (a lesson or memory game started, an answer right or wrong, the number of attempts, how long it took, the level reached as a number in that event) and where a session ends. We use them to see where children get stuck or leave, and nothing else. These events <strong>never</strong> carry your child's name, how the avatar looks (hero, skin tone, hair, eyes, clothes or outfit) or a user profile, and they are <strong>never</strong> used for advertising. <strong>A grown-up can switch them off</strong> at any time: Settings &gt; For Grown-ups &gt; <strong>Usage data</strong> (behind the parental gate). The iPhone app sends no usage analytics at all. Section "What the app sends" lists every service the app talks to and what each one receives.</li>
 <li><strong>No account to create.</strong> The app never asks for an email address, a phone number, a password, a photo, a voice recording or a location.</li>
 <li><strong>Your child's name stays out of every upload.</strong> The first name or nickname typed in at the start is kept in the app's storage on the phone and is never sent to us; no service the app talks to receives it.</li>
 <li><strong>No ads, nothing to buy, no chat, no public profile.</strong> The app contains no advertising library and no in-app purchase. Children cannot talk to other people in the app and nothing your child does is shown to other users.</li>
@@ -102,7 +102,7 @@ footer a{color:var(--accent)}
 <li><strong>Text-to-speech</strong> — words are read aloud by the text-to-speech engine installed on the phone.</li>
 </ul>
 <h2>What the app sends</h2>
-<p>The release build declares these permissions: <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>POST_NOTIFICATIONS</code> (the reminders and messages above, if you allow them); <code>VIBRATE</code> (haptic feedback); <code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code> and <code>RECEIVE_BOOT_COMPLETED</code> (used by Android's job scheduler and the Google Firebase libraries to run the daily reminder and the word-list refresh, and to set them up again after the phone restarts; the app runs no foreground service of its own); <code>com.google.android.c2dm.permission.RECEIVE</code> (Firebase Cloud Messaging, to receive our messages). It does <strong>not</strong> declare the advertising-ID permission: the app's manifest removes <code>com.google.android.gms.permission.AD_ID</code> and the Android Ad Services permissions, and it declares no purchase permission.</p>
+<p>The release build declares these permissions: <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>POST_NOTIFICATIONS</code> (the reminders and messages above, if you allow them); <code>VIBRATE</code> (haptic feedback); <code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code> and <code>RECEIVE_BOOT_COMPLETED</code> (used by Android's job scheduler and the Google Firebase libraries to run the daily reminder and the word-list refresh, and to set them up again after the phone restarts; the app runs no foreground service of its own); <code>com.google.android.c2dm.permission.RECEIVE</code> (Firebase Cloud Messaging, to receive our messages). It does <strong>not</strong> declare the advertising-ID permission: the app's manifest removes <code>com.google.android.gms.permission.AD_ID</code>, the Android Ad Services permissions and the Play install-referrer permission, and it declares no purchase permission.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -116,6 +116,11 @@ footer a{color:var(--accent)}
 <td data-label="Third party">Google Firebase Crashlytics</td>
 <td data-label="What it receives">Crash stack traces, device model, OS version, app version, the app's current feature-switch values; a Firebase installation ID for this copy of the app and app-session start events (the "usage counts" above)</td>
 <td data-label="Why">So we can fix crashes</td>
+</tr>
+<tr>
+<td data-label="Third party">Google Analytics for Firebase (Android app only; a grown-up can switch it off under Settings &gt; For Grown-ups &gt; Usage data)</td>
+<td data-label="What it receives">The usage events described in "The short version" (screens opened; buttons and game steps tapped; lesson and game start, right or wrong answers, attempts, time taken, level reached; where a session ends), a random app-instance ID, device model, OS version, app version, the phone's language, and a country / region that Google works out from the IP address. Set up <strong>without</strong> the advertising ID (<code>google_analytics_adid_collection_enabled = false</code>), <strong>without</strong> ad-personalization signals and with every advertising consent set to "denied"; it receives <strong>no</strong> user properties and <strong>no</strong> user ID, and never your child's name or avatar details</td>
+<td data-label="Why">To see which parts of the app children use, where they get stuck and where they leave, so we can improve it</td>
 </tr>
 <tr>
 <td data-label="Third party">Google Firebase Installations</td>
@@ -156,19 +161,20 @@ footer a{color:var(--accent)}
 </table></div>
 <p>Crash reports and the other Firebase and Google Play services are processed by Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 <h2>Advertising</h2>
-<p>The app shows <strong>no ads</strong> and contains no advertising library. The app's manifest removes the advertising-ID permission and the Android Ad Services permissions, so the advertising ID is not read. If that ever changes, we will update this policy and the Play Data safety form before the release that does it.</p>
+<p>The app shows <strong>no ads</strong> and contains no advertising library. The app's manifest removes the advertising-ID permission and the Android Ad Services permissions, so the advertising ID is not read, and Google Analytics for Firebase is configured not to collect it and to send no ad-personalization signals. Usage data is never used for advertising, never linked to Google advertising products and never sold. If that ever changes, we will update this policy and the Play Data safety form before the release that does it.</p>
 <h2>Children's privacy</h2>
 <p>Skillish is made for children, and we want parents to be able to see exactly what happens:</p>
 <ul>
 <li>We do not ask a child for, and the app does not send, a name, email address, phone number, home address, photo, voice recording or location.</li>
-<li>The app sends no usage analytics: no screens, game actions, words, answers, scores, avatar choices, level, XP or streak leave the phone.</li>
-<li>The only identifiers the app sends are the random ones listed above (the Firebase installation ID, the Firebase Authentication user ID, the random installation ID and the messaging token). They are used only to run the app (crash reports, the word lists, messages and feature switches), never for advertising or for profiling a child.</li>
+<li>On Android, the app sends the usage events described above (screens and taps, game start / success / fail, attempts, time, level as a number in an event) to Google Analytics for Firebase, unless a grown-up has switched <strong>Usage data</strong> off. They never include the child's name, the avatar's looks, the words typed or any profile of the child: the app sets no Google Analytics user properties (no level, XP, streak or avatar profile) and no user ID. The iPhone app sends none.</li>
+<li>The only identifiers the app sends are the random ones listed above (the Firebase installation ID, the Google Analytics app-instance ID, the Firebase Authentication user ID, the random installation ID and the messaging token). They are used only to run and improve the app (crash reports, usage counts, the word lists, messages and feature switches), never for advertising or for profiling a child.</li>
 <li>There is no sign-in with a Google account, no cloud save of your child's progress and nothing to buy.</li>
 </ul>
 <h2>Data retention</h2>
 <p>We keep data only as long as it is needed to run the app, then it is deleted:</p>
 <ul>
 <li><strong>On the phone</strong>: until you use <strong>Reset this device</strong> or uninstall the app (Android backup copies are kept and deleted by Google under your account).</li>
+<li><strong>Usage events</strong> (Google Analytics for Firebase): user-level event data is kept for 2 months (the shortest Google Analytics setting), then deleted; only totals that cannot be traced to one installation are kept longer. Switching <strong>Usage data</strong> off stops new events at once.</li>
 <li><strong>Crash reports</strong> (Firebase Crashlytics): Google keeps crash stack traces and their identifiers for 90 days, then deletes them (<a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>).</li>
 <li><strong>Firebase installation ID</strong> (used by Cloud Messaging and Remote Config) and the <strong>Firebase Authentication user</strong>: kept while the app is in use; when we delete them, Google removes them from its systems within 180 days. Google keeps the IP addresses logged by Firebase Authentication for a few weeks.</li>
 <li><strong>The messaging record in Cloud Firestore</strong>: kept while the app refreshes it; we delete records that have not been updated for 12 months.</li>
@@ -177,10 +183,10 @@ footer a{color:var(--accent)}
 <h2>Deleting your child's data</h2>
 <ul>
 <li><strong>In the app</strong>: <strong>Reset this device</strong> (Profile screen, behind the parental gate) erases the name, avatar and progress on the phone. Uninstalling the app does the same and stops the random IDs being used.</li>
-<li><strong>By email</strong>: write to <strong>steinbergsteinberg41@gmail.com</strong> with the subject "Delete my child's data" and we will delete the records we hold for your child's installation (the messaging record, the Firebase Authentication user and the Firebase installation ID) and confirm within 30 days. The records contain no name, email address or other contact detail, so we cannot search for them by your name or email: we will ask you for details that let us find them (for example the date the app was installed and the phone model), and we never ask for more than that. Crash reports are deleted automatically after 90 days.</li>
+<li><strong>By email</strong>: write to <strong>steinbergsteinberg41@gmail.com</strong> with the subject "Delete my child's data" and we will delete the records we hold for your child's installation (the messaging record, the Firebase Authentication user and the Firebase installation ID) and confirm within 30 days. The records contain no name, email address or other contact detail, so we cannot search for them by your name or email: we will ask you for details that let us find them (for example the date the app was installed and the phone model), and we never ask for more than that. Crash reports are deleted automatically after 90 days, usage events after 2 months. To stop usage events straight away, switch <strong>Usage data</strong> off (Settings &gt; For Grown-ups, behind the parental gate).</li>
 </ul>
 <h2>Your rights</h2>
-<p>You can ask us at any time what data the app has sent for your child, ask us to delete it (see above), or ask us to stop. Use <strong>Reset this device</strong> in the app (behind the parental gate) or uninstall the app to erase everything it stored on the phone (a copy that Android's backup or phone-to-phone transfer made stays with that backup or new phone until it is deleted there). For the crash data listed above, Google acts as our processor — see Google's privacy policy.</p>
+<p>You can ask us at any time what data the app has sent for your child, ask us to delete it (see above), or ask us to stop. Use <strong>Reset this device</strong> in the app (behind the parental gate) or uninstall the app to erase everything it stored on the phone (a copy that Android's backup or phone-to-phone transfer made stays with that backup or new phone until it is deleted there). For the crash and usage data listed above, Google acts as our processor — see Google's privacy policy.</p>
 <h2>Changes</h2>
 <p>We may update this policy; the "last updated" date will change accordingly. We will describe a material change in the app's release notes before it takes effect.</p>
 <h2>Contact</h2>

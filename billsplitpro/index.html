@@ -77,7 +77,7 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>BillSplitPro — Privacy Policy</h1>
-<p class="meta">Last updated: 3 December 2026 (analytics only after consent in the EEA, the UK and Switzerland; Google User Messaging Platform named; the app menu (⋮) -&gt; Privacy options)</p>
+<p class="meta">Last updated: 20 December 2026 (ads are on: one non-personalized banner above the tab bar, after Google's consent message where the law requires one; the advertising ID is used for frequency capping, ad measurement and fraud prevention only; SDK rows: Google AdMob, Google User Messaging Platform)</p>
 <p>BillSplitPro ("the app", "we") splits a bill evenly or item by item, with tip, and keeps a history of your bills on your device. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
@@ -86,7 +86,7 @@ footer a{color:var(--accent)}
 <li><strong>We never sell or rent your data</strong>, and we never share your content with anyone.</li>
 <li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> It does connect to the internet, but not for your content: section "What the app sends" lists every item.</li>
 <li><strong>In the EEA, the UK and Switzerland, analytics run only after your consent.</strong> You can change your answer at any time in the app menu (⋮) → Privacy options.</li>
-<li><strong>No ads.</strong> The app shows no advertising and does not use the advertising ID.</li>
+<li><strong>One banner ad, non-personalized.</strong> The app shows one banner ad from Google AdMob above the tab bar, and only after Google's consent message allows it where the law requires one. It is never personalized: the advertising ID is used only to limit how often an ad repeats, to count ads and to prevent ad fraud. The ad service never gets your bills, names, items or amounts.</li>
 </ul>
 <h2>What is stored in the app</h2>
 <ul>
@@ -96,7 +96,7 @@ footer a{color:var(--accent)}
 <p>This data lives in local, app-private storage. Android's cloud backup is switched off for this app, so it is not copied to your Google account either. One thing does copy it: if you set up a new phone with Android's phone-to-phone transfer (cable or Wi-Fi, from your old phone), your saved bills move along with your other apps' data, directly between your two devices - they do not pass through us. Uninstalling the app permanently deletes it. We have no copy and cannot recover it.</p>
 <p>When you tap Share, the split summary (as text or a QR code) leaves the app only through your device's share sheet or clipboard, to whichever app or person you choose. We never see it.</p>
 <h2>What the app sends</h2>
-<p>The release build declares these permissions: <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (used by Firebase Analytics to record which store the app was installed from). It does <strong>not</strong> declare the advertising-ID permission. Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
+<p>The release build declares these permissions: <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (used by Firebase Analytics to record which store the app was installed from); <code>AD_ID</code> (<code>com.google.android.gms.permission.AD_ID</code>, merged in by the Google Mobile Ads SDK: the advertising ID, used only for frequency capping, ad measurement and fraud prevention). It does <strong>not</strong> declare the Android Ad Services (Privacy Sandbox) permissions. Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -121,19 +121,31 @@ footer a{color:var(--accent)}
 <td data-label="What it receives">The random per-install ID itself (a Firebase installation ID) and the app's Firebase project identifiers, so the services above can tell installations apart</td>
 <td data-label="Why">Needed by Crashlytics and Analytics</td>
 </tr>
+<tr>
+<td data-label="Third party">Google AdMob (Google Mobile Ads SDK)</td>
+<td data-label="What it receives">Only after the consent step below allows ads: an ad request for one banner, marked non-personalized, with the device's IP address (from which Google derives an approximate location), device and app information (model, OS version, language, app ID), the device's advertising ID and an app-set ID (used only for frequency capping, ad measurement and fraud prevention - never to personalize the ad), and how you interact with the ad (seen, tapped). Never a bill title, name, item or amount</td>
+<td data-label="Why">To show one non-personalized banner, count it and prevent ad fraud</td>
+</tr>
+<tr>
+<td data-label="Third party">Google User Messaging Platform (UMP)</td>
+<td data-label="What it receives">Where the law requires a consent message (for example in the European Economic Area, the UK and Switzerland): your answer to Google's consent message, the device's IP address and app information</td>
+<td data-label="Why">To ask for, store and respect your consent choice</td>
+</tr>
 </tbody>
 </table></div>
 <p>No bill title, name, item or amount ever appears in any of these.</p>
-<p>Crash reports and analytics are processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+<p>Crash reports and analytics are processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. How Google uses data from its ad services: https://policies.google.com/technologies/partner-sites</p>
 <p>The Google Firebase Remote Config library is also bundled with the code, but it is switched off in this release: the app uses fixed built-in settings, reads no remote settings and does not contact the Remote Config service. The Google Play In-App Updates library is also bundled with the code, but this release never asks Google Play for an update and shows no update prompt.</p>
 <h2>Consent (EEA, UK and Switzerland)</h2>
-<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform, a Google library bundled with the app, which contacts Google to learn whether a form is needed where you are and to load it). Until you answer, the analytics events listed above wait on your phone and are not sent. If you agree, they are sent as described. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID. You can change your answer at any time in <strong>the app menu (⋮) → Privacy options</strong> (the entry appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
+<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform, a Google library bundled with the app, which contacts Google to learn whether a form is needed where you are and to load it). Until you answer, the analytics events listed above wait on your phone and are not sent. If you agree, they are sent as described. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID. The same answer decides whether the banner ad (see Advertising) may be requested. Whatever you answer, BillSplitPro never allows ad personalization. You can change your answer at any time in <strong>the app menu (⋮) → Privacy options</strong> (the entry appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
 <h2>Advertising</h2>
-<p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
+<p>The app shows <strong>one banner ad</strong> (Google AdMob, the Google Mobile Ads SDK), in its own row just above the tab bar at the bottom of the screen. It never covers a field, a bill or a button, and there are no full-screen, video or "rewarded" ads. The app sells nothing, so there is no paid ad-free version.</p>
+<p>The ads are <strong>non-personalized only</strong>: every ad request asks Google for non-personalized ads, whatever you answer in the consent message, so the ad you see is chosen from the app and general context (such as your approximate location and language), not from a profile of you. Ads are limited to content rated for a general audience with parental guidance (PG). The Google Mobile Ads SDK can read the device's advertising ID, only to limit how often an ad repeats, to count ads and to prevent ad fraud - never to personalize them. You can reset or delete your advertising ID in Android's settings (Settings → Privacy → Ads, or Settings → Google → Ads). The Android Ad Services (Privacy Sandbox Topics and attribution) permissions the bundled libraries would add are removed from the app, and Firebase Analytics is configured not to collect the advertising ID or send ad-personalization signals. No bill, name, item or amount is ever sent to the ad service.</p>
+<p><strong>Consent.</strong> Before any ad is requested, the app shows Google's consent message where the law requires it (for example in the European Economic Area, the UK and Switzerland), through Google's User Messaging Platform. The Mobile Ads SDK is not started and no ad is requested until it says ads may be shown. You can change your answer at any time in <strong>the app menu (⋮) → Privacy options</strong> (the entry appears where the consent message applies).</p>
 <h2>Children</h2>
 <p>BillSplitPro is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
-<p>Everything you create is kept in the app on your device and never uploaded — remove a saved bill in History (Remove, then confirm) at any time, or uninstall to erase it from this phone (a copy that Android's phone-to-phone transfer made on a new phone stays there until you delete it in the app on that phone). For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
+<p>Everything you create is kept in the app on your device and never uploaded — remove a saved bill in History (Remove, then confirm) at any time, or uninstall to erase it from this phone (a copy that Android's phone-to-phone transfer made on a new phone stays there until you delete it in the app on that phone). For the crash and analytics data listed above, Google acts as the processor, and for its ad services as the processor or as an independent controller — see Google's privacy policy for access and deletion requests. Change your consent choice in the app menu (⋮) → Privacy options.</p>
 <h2>Changes</h2>
 <p>We may update this policy; the "last updated" date will change accordingly.</p>
 <h2>Contact</h2>

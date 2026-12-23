@@ -77,16 +77,16 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>VocabBoost — Privacy Policy</h1>
-<p class="meta">Last updated: 5 December 2026 (analytics only after consent in the EEA, the UK and Switzerland; Google User Messaging Platform named; Privacy options under the Dashboard's Privacy policy link)</p>
+<p class="meta">Last updated: 20 December 2026 (one non-personalized banner ad at the end of the Dashboard, served by Google AdMob; the advertising ID; consent first in the EEA, the UK and Switzerland)</p>
 <p>VocabBoost ("the app", "we") teaches vocabulary with a word of the day and quizzes, on your device. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
 <li><strong>Your progress is never uploaded.</strong> It is kept in app-private storage on your device and is never uploaded to us or to anyone else. Android's phone-to-phone transfer can copy it to a new phone (see below).</li>
 <li><strong>No account.</strong> No login, no email, no profile.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your content with anyone.</li>
-<li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> Never your content. That is its only use of the internet, through the Google services listed below; section "What the app sends" lists every one of them.</li>
-<li><strong>In the EEA, the UK and Switzerland, analytics run only after your consent.</strong> You can change your answer at any time with Privacy options, under the Privacy policy link on the Dashboard.</li>
-<li><strong>No ads.</strong> The app shows no advertising and does not use the advertising ID.</li>
+<li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> Never your content. That and the banner ad (below) are its only uses of the internet, through the Google services listed below; section "What the app sends" lists every one of them.</li>
+<li><strong>In the EEA, the UK and Switzerland, analytics and ads run only after your consent.</strong> You can change your answer at any time with Privacy options, under the Privacy policy link on the Dashboard.</li>
+<li><strong>One small banner ad, never personalized.</strong> It sits at the end of the Dashboard and is served by Google AdMob. Ads are never based on your interests, and your words, answers and scores are never shared with the ad service (see "Advertising").</li>
 </ul>
 <h2>What is stored in the app</h2>
 <ul>
@@ -99,7 +99,7 @@ footer a{color:var(--accent)}
 <li><strong>Text-to-speech</strong> — words are read aloud by your device's own text-to-speech engine.</li>
 </ul>
 <h2>What the app sends</h2>
-<p>The release build declares these permissions: <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (added by Google libraries the app includes; it lets them read which store the app was installed from). It does <strong>not</strong> declare the advertising-ID permission. Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
+<p>The release build declares these permissions: <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (added by Google libraries the app includes; it lets them read which store the app was installed from); <code>AD_ID</code> (the advertising-ID permission, merged in by the Google Mobile Ads SDK; see "Advertising"). Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -124,19 +124,35 @@ footer a{color:var(--accent)}
 <td data-label="What it receives">The random per-install ID itself (a Firebase installation ID) and the app's Firebase project identifiers, so the services above can tell installations apart</td>
 <td data-label="Why">Needed by Crashlytics and Analytics</td>
 </tr>
+<tr>
+<td data-label="Third party">Google AdMob (Google Mobile Ads SDK)</td>
+<td data-label="What it receives">Ad requests marked non-personalized: your device's advertising ID (or app-set ID), IP address (from which Google derives an approximate location), device model, OS version, app version, and how the ad was shown and tapped</td>
+<td data-label="Why">To show the banner ad, limit how often it repeats, measure it and prevent ad fraud</td>
+</tr>
+<tr>
+<td data-label="Third party">Google User Messaging Platform</td>
+<td data-label="What it receives">Your consent answer, your device's advertising ID and IP address (to tell whether a consent form is needed where you are)</td>
+<td data-label="Why">To ask for and remember your consent in the EEA, the UK and Switzerland</td>
+</tr>
 </tbody>
 </table></div>
-<p>Your answers and progress never appear in any of these; the reports carry the random per-install ID, not your name or email.</p>
-<p>Crash reports and analytics are processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+<p>Apart from the category and score of a finished quiz, your answers and progress never appear in any of these; the reports carry the random per-install ID, not your name or email.</p>
+<p>Crash reports and analytics are processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. Ads and the consent form are provided by Google under the same policy; see also <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</p>
 <p>The Google Firebase Remote Config library is also bundled with the code, but it is switched off in this release: the app uses fixed built-in settings, reads no remote settings and does not contact the Remote Config service.</p>
 <h2>Consent (EEA, UK and Switzerland)</h2>
-<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform, a Google library bundled with the app, which contacts Google to learn whether a form is needed where you are and to load it). Until you answer, the analytics events listed above wait on your phone and are not sent. If you agree, they are sent as described. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID. Whatever you answer, VocabBoost never allows ad personalization. You can change your answer at any time with <strong>Privacy options</strong>, right under the Privacy policy link on the Dashboard (the row appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
+<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform, a Google library bundled with the app, which contacts Google to learn whether a form is needed where you are and to load it). Until you answer, the analytics events listed above wait on your phone and are not sent, and no ad is requested. If you agree, they are sent as described and the banner ad can load. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID, and Google decides from your answer whether a limited ad may be shown. Whatever you answer, VocabBoost never allows ad personalization. You can change your answer at any time with <strong>Privacy options</strong>, right under the Privacy policy link on the Dashboard (the row appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
 <h2>Advertising</h2>
-<p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
+<p>The app shows <strong>one small banner ad</strong> at the end of the Dashboard, served by Google AdMob (the Google Mobile Ads SDK). There are no full-screen or video ads, and no ad appears during a quiz.</p>
+<ul>
+<li><strong>Never personalized.</strong> Every ad request is marked non-personalized, whatever you answer in the consent form, so ads are not based on your interests or on what you do in other apps. Ads are limited to content suitable for general audiences (rating PG).</li>
+<li><strong>Advertising ID.</strong> The app declares the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) because the Google Mobile Ads SDK uses the ID to limit how often an ad repeats, to measure ads and to prevent fraud, not to profile you. You can reset or delete it in your phone's Google settings. The Android Ad Services permissions (interest-based Topics and attribution) are removed, and Firebase Analytics is configured not to collect the advertising ID.</li>
+<li><strong>Consent first.</strong> In the EEA, the UK and Switzerland no ad is requested before you answer Google's consent form; change your answer at any time with <strong>Privacy options</strong> on the Dashboard.</li>
+<li>Ad requests do not include your words, answers, scores or progress.</li>
+</ul>
 <h2>Children</h2>
 <p>VocabBoost is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
-<p>Everything you create is kept in the app on your device and never uploaded — delete it in the app at any time, or uninstall to erase it from this phone (a copy that Android's phone-to-phone transfer made on a new phone stays there until you delete it in the app on that phone). For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
+<p>Everything you create is kept in the app on your device and never uploaded — delete it in the app at any time, or uninstall to erase it from this phone (a copy that Android's phone-to-phone transfer made on a new phone stays there until you delete it in the app on that phone). For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests. For ads, you can change your consent answer with Privacy options on the Dashboard and reset or delete your advertising ID in your phone's Google settings.</p>
 <h2>Changes</h2>
 <p>We may update this policy; the "last updated" date will change accordingly.</p>
 <h2>Contact</h2>

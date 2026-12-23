@@ -77,16 +77,16 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>ExchanGo — Privacy Policy</h1>
-<p class="meta">Last updated: 27 November 2026 (this release switches on Google Firebase crash reports and usage counts; Firebase Crashlytics, Firebase Analytics and Firebase Installations described below)</p>
+<p class="meta">Last updated: 19 December 2026 (ads are on: one non-personalized banner at the bottom of the screen, Google's consent message and a "Privacy options" entry; the advertising ID is used for frequency capping, ad measurement and fraud prevention only; new rows: Google AdMob, Google User Messaging Platform)</p>
 <p>ExchanGo ("the app", "we") converts currencies with live exchange rates and keeps your favourite currency pairs and settings in the app's storage on your phone. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
 <li><strong>No account.</strong> No login, no email, no profile.</li>
 <li><strong>Your favourites and settings are not sent to us.</strong> They are kept in the app's private storage on your phone. Like most Android apps, ExchanGo lets Android include them in your device backup to your Google account (when backup is turned on) and copy them to a new phone in a phone-to-phone transfer.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your content with anyone.</li>
-<li><strong>The app does connect to the internet</strong> — to download exchange rates from freecurrencyapi.com, to send crash reports and usage counts to Google Firebase, and to ask Google Play whether the premium upgrade was bought earlier. Section "What the app sends" lists every one of them.</li>
+<li><strong>The app does connect to the internet</strong> — to download exchange rates from freecurrencyapi.com, to send crash reports and usage counts to Google Firebase, to request one banner ad from Google AdMob (after Google's consent message where the law requires one), and to ask Google Play whether the premium upgrade was bought earlier. Section "What the app sends" lists every one of them.</li>
 <li><strong>Crash reports and usage counts.</strong> The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID. Section "What the app sends" says what they contain.</li>
-<li><strong>No ads.</strong> The app shows no advertising and does not use the advertising ID.</li>
+<li><strong>One banner ad, non-personalized.</strong> The app shows one banner ad from Google AdMob at the bottom of the screen, and only after Google's consent message allows it where the law requires one. It is never personalized: the advertising ID is used only to limit how often an ad repeats, to count ads and to prevent ad fraud. The ad service never gets the amounts you convert, your favourites or their labels.</li>
 </ul>
 <h2>What is stored on your phone</h2>
 <ul>
@@ -96,7 +96,7 @@ footer a{color:var(--accent)}
 </ul>
 <p>This data lives, as plain data, in the app's private storage. Android includes it in your device backup to your Google account when device backup is turned on, and copies it in a phone-to-phone transfer when you set up a new phone; we never receive either. Uninstalling the app deletes it from the phone (a backup in your Google account is managed in your Google account settings). We have no copy and cannot recover it.</p>
 <h2>What the app sends</h2>
-<p>The release build declares these permissions: <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>com.android.vending.BILLING</code> (to ask Google Play about the premium upgrade); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (added by Google libraries the app includes; the app itself does not use it). It does <strong>not</strong> declare the advertising-ID permission. Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
+<p>The release build declares these permissions: <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>com.android.vending.BILLING</code> (to ask Google Play about the premium upgrade); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (added by Google libraries the app includes; the app itself does not use it); <code>AD_ID</code> (<code>com.google.android.gms.permission.AD_ID</code>, merged in by the Google Mobile Ads SDK: the advertising ID, used only for frequency capping, ad measurement and fraud prevention). It does <strong>not</strong> declare the Android Ad Services (Privacy Sandbox) permissions. Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -132,6 +132,16 @@ footer a{color:var(--accent)}
 <td data-label="Why">—</td>
 </tr>
 <tr>
+<td data-label="Third party">Google AdMob (Google Mobile Ads SDK)</td>
+<td data-label="What it receives">Only after the consent step below allows ads: an ad request for one banner, marked non-personalized, with the device's IP address (from which Google derives an approximate location), device and app information (model, OS version, language, app ID), the device's advertising ID and an app-set ID (used only for frequency capping, ad measurement and fraud prevention - never to personalize the ad), and how you interact with the ad (seen, tapped). Never the amounts you convert, your favourites or their labels</td>
+<td data-label="Why">To show one non-personalized banner, count it and prevent ad fraud</td>
+</tr>
+<tr>
+<td data-label="Third party">Google User Messaging Platform (UMP)</td>
+<td data-label="What it receives">Where the law requires a consent message (for example in the European Economic Area, the UK and Switzerland): your answer to Google's consent message, the device's IP address and app information</td>
+<td data-label="Why">To ask for, store and respect your ad-consent choice</td>
+</tr>
+<tr>
 <td data-label="Third party">Google Play Billing</td>
 <td data-label="What it receives">A check, at launch, for an earlier purchase of the premium upgrade (premium is not on sale in this version)</td>
 <td data-label="Why">So a purchase can be restored</td>
@@ -143,14 +153,16 @@ footer a{color:var(--accent)}
 </tr>
 </tbody>
 </table></div>
-<p>The app does not put the amounts you convert, your favourites or their labels into crash reports or usage counts, and does not send them to freecurrencyapi.com or Google Play.</p>
-<p>Google Firebase and Google Play are operated by Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a> (Firebase details: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>). Firebase Crashlytics keeps crash reports for 90 days; Firebase Analytics keeps the per-install event data for the retention period set in our Firebase project (at most 14 months) and then deletes it. If a future version sends anything more, this policy, the store listing and the Play Data safety form will say so before that version ships.</p>
+<p>The app does not put the amounts you convert, your favourites or their labels into crash reports, usage counts or ad requests, and does not send them to freecurrencyapi.com or Google Play.</p>
+<p>Google Firebase and Google Play are operated by Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a> (Firebase details: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>). Firebase Crashlytics keeps crash reports for 90 days; Firebase Analytics keeps the per-install event data for the retention period set in our Firebase project (at most 14 months) and then deletes it. How Google uses data from its ad services: https://policies.google.com/technologies/partner-sites. If a future version sends anything more, this policy, the store listing and the Play Data safety form will say so before that version ships.</p>
 <h2>Advertising</h2>
-<p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
+<p>The app shows <strong>one banner ad</strong> (Google AdMob, the Google Mobile Ads SDK) at the bottom of the screen. There are no full-screen, video or "rewarded" ads. Users who own the premium upgrade (not on sale in this version; earlier purchases are restored) see no ad.</p>
+<p>The ads are <strong>non-personalized only</strong>: every ad request asks Google for non-personalized ads, whatever you answer in the consent message, so the ad you see is chosen from the app and general context (such as your approximate location and language), not from a profile of you. Ads are limited to content rated for a general audience with parental guidance (PG). The Google Mobile Ads SDK can read the device's advertising ID, only to limit how often an ad repeats, to count ads and to prevent ad fraud - never to personalize them. You can reset or delete your advertising ID in Android's settings (Settings → Privacy → Ads, or Settings → Google → Ads). The Android Ad Services (Privacy Sandbox Topics and attribution) permissions the bundled libraries would add are removed from the app, and Firebase Analytics is configured not to collect the advertising ID or send ad-personalization signals. The ad service does not receive the amounts you convert, your favourites or their labels.</p>
+<p><strong>Consent.</strong> Before any ad is requested, the app shows Google's consent message where the law requires it (for example in the European Economic Area, the UK and Switzerland), through Google's User Messaging Platform. No ad is requested until it says ads may be shown. You can change your answer at any time in <strong>Settings → Privacy options</strong> (the entry appears where the consent message applies).</p>
 <h2>Children</h2>
 <p>ExchanGo is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
-<p>You can delete your favourites in the app at any time, or uninstall the app to erase its data from the phone; your device backup is managed in your Google account settings. Uninstalling also stops crash reports and usage counts, and a new install gets a new random ID. Crash reports and usage counts carry only the random per-install ID and nothing that names you; Google deletes them after the periods above. Questions about them: email us (address below). For purchase data held by Google Play, see Google's privacy policy.</p>
+<p>You can delete your favourites in the app at any time, or uninstall the app to erase its data from the phone; your device backup is managed in your Google account settings. Uninstalling also stops crash reports and usage counts, and a new install gets a new random ID. Crash reports and usage counts carry only the random per-install ID and nothing that names you; Google deletes them after the periods above. Questions about them: email us (address below). For purchase data held by Google Play, and for ad data (Google acts as the processor or as an independent controller for its ad services), see Google's privacy policy. Change your ad-consent choice in <strong>Settings → Privacy options</strong>.</p>
 <h2>Changes</h2>
 <p>We may update this policy; the "last updated" date will change accordingly.</p>
 <h2>Contact</h2>

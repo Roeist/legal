@@ -77,7 +77,7 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>ParkingSpotter — Privacy Policy</h1>
-<p class="meta">Last updated: 6 December 2026 (phone-to-phone transfer copies the data only from Android 12 or newer; analytics only after consent in the EEA, the UK and Switzerland; Google User Messaging Platform named; Settings › Privacy options)</p>
+<p class="meta">Last updated: 20 December 2026 (the app now shows one non-personalized banner ad from Google AdMob and declares the advertising-ID permission; earlier: phone-to-phone transfer copies the data only from Android 12 or newer; analytics only after consent in the EEA, the UK and Switzerland; Google User Messaging Platform named; Settings › Privacy options)</p>
 <p>ParkingSpotter ("the app", "we") saves the parking spots you use and finds them again, on your device. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
@@ -86,7 +86,7 @@ footer a{color:var(--accent)}
 <li><strong>We never sell or rent your data</strong>, and we never share your content with anyone.</li>
 <li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> It does connect to the internet, but not for your content: section "What the app sends" lists every item.</li>
 <li><strong>In the EEA, the UK and Switzerland, analytics run only after your consent.</strong> You can change your answer at any time in Settings › Privacy options.</li>
-<li><strong>No ads.</strong> The app shows no advertising and does not use the advertising ID.</li>
+<li><strong>One small banner ad, never personalized.</strong> The Nearby list ends with one banner ad from Google AdMob. Ads are never personalized, whatever you answer in the consent form, and no ad is requested before that answer where the form applies (see "Advertising").</li>
 </ul>
 <h2>What is stored in the app</h2>
 <ul>
@@ -99,7 +99,7 @@ footer a{color:var(--accent)}
 <li><strong>Location</strong> (only if you allow it) — to save a spot where you are and to sort spots by distance. The app reads your position through Google Play services' location service on your phone. Coordinates of spots you save are kept in the app; the app never uploads them.</li>
 </ul>
 <h2>What the app sends</h2>
-<p>The release build declares these permissions: <code>ACCESS_FINE_LOCATION</code> and <code>ACCESS_COARSE_LOCATION</code> (to save and find spots, on your device); <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (added by Google libraries the app includes; it lets them read which store the app was installed from). It does <strong>not</strong> declare the advertising-ID permission. Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
+<p>The release build declares these permissions: <code>ACCESS_FINE_LOCATION</code> and <code>ACCESS_COARSE_LOCATION</code> (to save and find spots, on your device); <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (added by Google libraries the app includes; it lets them read which store the app was installed from); <code>com.google.android.gms.permission.AD_ID</code> (the advertising-ID permission, merged in by the Google Mobile Ads SDK for the banner ad - see "Advertising"). Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -124,19 +124,24 @@ footer a{color:var(--accent)}
 <td data-label="What it receives">The random per-install ID itself (a Firebase installation ID) and the app's Firebase project identifiers, so the services above can tell installations apart</td>
 <td data-label="Why">Needed by Crashlytics and Analytics</td>
 </tr>
+<tr>
+<td data-label="Third party">Google AdMob (Google Mobile Ads SDK) and the Google User Messaging Platform</td>
+<td data-label="What it receives">Requests for the one banner ad, always marked non-personalized; with them Google receives device model, OS version, app version, your IP address (from which Google derives an approximate location), the advertising ID and app-set ID, ad views and taps, and your consent answer</td>
+<td data-label="Why">To show the banner ad, measure it and prevent ad fraud; to show and remember the consent form</td>
+</tr>
 </tbody>
 </table></div>
-<p>No location, coordinate or spot label ever appears in any of these.</p>
-<p>Crash reports and analytics are processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+<p>No saved spot, coordinate or spot label ever appears in any of these.</p>
+<p>Crash reports, analytics and ads are processed by Google under <a href="https://policies.google.com/privacy">Google's privacy policy</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</p>
 <p>The Google Firebase Remote Config library is also bundled with the code, but it is switched off in this release: the app uses fixed built-in settings, reads no remote settings and does not contact the Remote Config service.</p>
 <h2>Consent (EEA, UK and Switzerland)</h2>
-<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform, a Google library bundled with the app, which contacts Google to learn whether a form is needed where you are and to load it). Until you answer, the analytics events listed above wait on your phone and are not sent. If you agree, they are sent as described. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID. Whatever you answer, ParkingSpotter never allows ad personalization. You can change your answer at any time in <strong>Settings › Privacy options</strong>, under the Privacy policy link (the row appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
+<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform, a Google library bundled with the app, which contacts Google to learn whether a form is needed where you are and to load it). Until you answer, the analytics events listed above wait on your phone and are not sent, and no ad is requested. If you agree, they are sent as described. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID, and ads load only as far as Google allows for your answer. Whatever you answer, ParkingSpotter never allows ad personalization. You can change your answer at any time in <strong>Settings › Privacy options</strong>, under the Privacy policy link (the row appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
 <h2>Advertising</h2>
-<p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
+<p>The app shows one banner ad, served by Google AdMob (the Google Mobile Ads SDK), as the last item of the Nearby list, below your spots. It never shows full-screen ads. Every ad request is marked <strong>non-personalized</strong>: Google may not use it to build an interest profile or to pick ads based on your past activity, whatever you answer in the consent form. Ads are capped at a general-audience (PG) rating. In the EEA, the UK and Switzerland no ad is requested until you have answered Google's consent form, and you can change that answer at any time in <strong>Settings › Privacy options</strong>. The Mobile Ads SDK uses the advertising ID (<code>com.google.android.gms.permission.AD_ID</code>) for frequency capping, measurement and fraud prevention; you can reset or delete it in your phone's Google settings. The Android Ad Services (Privacy Sandbox) permissions stay removed, and Firebase Analytics is still configured not to collect the advertising ID. Ads never receive your saved spots, their coordinates or labels.</p>
 <h2>Children</h2>
 <p>ParkingSpotter is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
-<p>Everything you create is kept in the app on your device and never uploaded — delete it in the app at any time, or uninstall to erase it from this phone (a copy that Android's phone-to-phone transfer made on a new phone stays there until you delete it in the app on that phone). For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests.</p>
+<p>Everything you create is kept in the app on your device and never uploaded — delete it in the app at any time, or uninstall to erase it from this phone (a copy that Android's phone-to-phone transfer made on a new phone stays there until you delete it in the app on that phone). For the crash and analytics data listed above, Google acts as the processor — see Google's privacy policy for access and deletion requests. For the ads, change your consent answer in <strong>Settings › Privacy options</strong> (where the form applies), and reset or delete the advertising ID in your phone's Google settings.</p>
 <h2>Changes</h2>
 <p>We may update this policy; the "last updated" date will change accordingly.</p>
 <h2>Contact</h2>

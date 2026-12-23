@@ -77,7 +77,7 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>WifiHunter — Privacy Policy</h1>
-<p class="meta">Last updated: 5 December 2026 (analytics only after consent in the EEA, the UK and Switzerland; Google User Messaging Platform named; Privacy options)</p>
+<p class="meta">Last updated: 21 December 2026 (one non-personalized Google AdMob banner; advertising ID; ads only after the consent answer in the EEA, the UK and Switzerland)</p>
 <p>WifiHunter ("the app", "we") keeps a personal log of Wi-Fi spots with speed tests and shows them by distance, on your device. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
@@ -86,7 +86,7 @@ footer a{color:var(--accent)}
 <li><strong>We never sell or rent your data</strong>, and we never share your content with anyone.</li>
 <li><strong>In the EEA, the UK and Switzerland, analytics run only after your consent.</strong> You can change your answer at any time in Privacy options, under the Privacy row in Settings.</li>
 <li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> It also connects to the internet for the speed test, the map and the optional Pro purchase. Section "What the app sends" lists every one of them.</li>
-<li><strong>No ads.</strong> The app shows no advertising and does not use the advertising ID.</li>
+<li><strong>One small banner ad, never personalized.</strong> The app shows one Google AdMob banner under the List, Add and Settings tabs (not on the Map tab). In the EEA, the UK and Switzerland no ad is requested before you answer Google's consent form. The ads are not given your spots, network names, notes or your location; AdMob estimates only an approximate location from your IP address. See "Advertising" below.</li>
 </ul>
 <h2>What is stored in the app</h2>
 <ul>
@@ -100,7 +100,7 @@ footer a{color:var(--accent)}
 <li><strong>Wi-Fi state</strong> — to read the name of the network you are connected to when you add a spot.</li>
 </ul>
 <h2>What the app sends</h2>
-<p>The release build declares these permissions: <code>ACCESS_FINE_LOCATION</code> and <code>ACCESS_COARSE_LOCATION</code> (to place and sort your spots, on your device); <code>ACCESS_WIFI_STATE</code> (to read the connected network's name); <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>com.android.vending.BILLING</code> (for the optional Pro purchase, when offered); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (added by Google libraries the app includes; it lets them read which store the app was installed from); <code>READ_GSERVICES</code> (added by Google libraries the app includes; the app itself does not use it). It does <strong>not</strong> declare the advertising-ID permission. Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
+<p>The release build declares these permissions: <code>ACCESS_FINE_LOCATION</code> and <code>ACCESS_COARSE_LOCATION</code> (to place and sort your spots, on your device); <code>ACCESS_WIFI_STATE</code> (to read the connected network's name); <code>FOREGROUND_SERVICE</code> (merged in by the Google Firebase / Play libraries; the app runs no foreground service of its own); <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> (network access, used only for what the table below lists); <code>WAKE_LOCK</code> (merged in by the Google Firebase / Play libraries); <code>com.android.vending.BILLING</code> (for the optional Pro purchase, when offered); <code>BIND_GET_INSTALL_REFERRER_SERVICE</code> (added by Google libraries the app includes; it lets them read which store the app was installed from); <code>READ_GSERVICES</code> (added by Google libraries the app includes; the app itself does not use it); <code>com.google.android.gms.permission.AD_ID</code> (the advertising ID, used by the Google Mobile Ads SDK for the banner - see "Advertising"). Several of these are merged in by the Google libraries the app bundles rather than used by the app itself.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -140,9 +140,14 @@ footer a{color:var(--accent)}
 <td data-label="What it receives">The random per-install ID itself (a Firebase installation ID) and the app's Firebase project identifiers, so the services above can tell installations apart</td>
 <td data-label="Why">Needed by Crashlytics and Analytics</td>
 </tr>
+<tr>
+<td data-label="Third party">Google AdMob (Google Mobile Ads SDK) and the Google User Messaging Platform</td>
+<td data-label="What it receives">Banner ad requests, always marked non-personalized: your IP address (from which Google estimates an approximate location), the advertising ID or app-set ID, device model, OS version, app version, and your answer in Google's consent form. Never a network name, a note or a spot location</td>
+<td data-label="Why">To show the banner ad, limit how often an ad repeats, measure it and prevent ad fraud; to ask for and store your consent answer</td>
+</tr>
 </tbody>
 </table></div>
-<p>No network name, note or location ever appears in any of these.</p>
+<p>No network name, note or spot location ever appears in any of these.</p>
 <p>Crash reports and analytics are processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 <p>Also bundled with the code but switched off in this release:</p>
 <ul>
@@ -151,9 +156,15 @@ footer a{color:var(--accent)}
 <li><strong>Google Play In-App Updates</strong>: the library is bundled, but this release never asks Google Play for an update.</li>
 </ul>
 <h2>Consent (EEA, UK and Switzerland)</h2>
-<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform, a Google library bundled with the app, which contacts Google to learn whether a form is needed where you are and to load it). Until you answer, the analytics events listed above wait on your phone and are not sent. If you agree, they are sent as described. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID. Whatever you answer, WifiHunter never allows ad personalization. You can change your answer at any time in <strong>Privacy options</strong>, right under the Privacy row in Settings ("More info") (the row appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
+<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform, a Google library bundled with the app, which contacts Google to learn whether a form is needed where you are and to load it). Until you answer, the analytics events listed above wait on your phone and are not sent. If you agree, they are sent as described. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID. No ad is requested before you answer. Whatever you answer, WifiHunter never allows ad personalization: every ad request is non-personalized. You can change your answer at any time in <strong>Privacy options</strong>, right under the Privacy row in Settings ("More info") (the row appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
 <h2>Advertising</h2>
-<p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
+<p>The app shows <strong>one banner ad</strong> from Google AdMob (the Google Mobile Ads SDK): a strip under the List, Add and Settings tabs, just above the tab bar. The Map tab shows no ad. There are no full-screen, video or rewarded ads.</p>
+<ul>
+<li><strong>Never personalized.</strong> Every ad request is marked non-personalized, whatever you answer in Google's consent form, and ads are limited to content suitable for a general audience (PG). The ads are not given your spots, network names, notes or your location; Google estimates only an approximate location from your IP address.</li>
+<li><strong>Consent first.</strong> In the EEA, the UK and Switzerland no ad is requested before you answer Google's consent form (see "Consent" above). You can change the answer at any time in <strong>Privacy options</strong> in Settings.</li>
+<li><strong>Advertising ID.</strong> The release declares the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>). The Google Mobile Ads SDK uses the advertising ID (or the app-set ID) to limit how often an ad repeats, to measure ads and to prevent fraud, not to build an ad profile. You can reset or delete the advertising ID in your phone's settings (Settings &gt; Privacy &gt; Ads, or Google &gt; Ads). The Android Ad Services permissions (Privacy Sandbox Topics and attribution) are removed, and Firebase Analytics is configured not to collect the advertising ID.</li>
+<li>Google processes ad requests under <a href="https://policies.google.com/privacy">Google's privacy policy</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</li>
+</ul>
 <h2>Children</h2>
 <p>WifiHunter is not directed to children under 13 and we do not knowingly collect data from them.</p>
 <h2>Your rights</h2>
