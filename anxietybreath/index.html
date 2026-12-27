@@ -77,11 +77,11 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>AnxietyBreath — Privacy Policy</h1>
-<p class="meta">Last updated: 3 December 2026 (analytics only after consent in the EEA, the UK and Switzerland; Google User Messaging Platform named; Settings -&gt; Privacy options)</p>
+<p class="meta">Last updated: 27 December 2026 (analytics only after consent in the EEA, the UK and Switzerland; Google User Messaging Platform named; Settings -&gt; Privacy options)</p>
 <p>AnxietyBreath ("the app", "we") is a guided-breathing and mood-journal app that keeps your journal on your device. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
-<li><strong>Your journal, your mood ratings and your breathing history are never uploaded.</strong> They are kept in app-private storage on your device and are never uploaded to us or to anyone else. Android's phone-to-phone transfer can copy them to a new phone (see below).</li>
+<li><strong>Your journal notes, mood ratings, trigger tags and the list of your sessions are never uploaded.</strong> They are kept in app-private storage on your device and are never uploaded to us or to anyone else. Android's phone-to-phone transfer can copy them to a new phone (see below).</li>
 <li><strong>No account.</strong> No login, no email, no profile.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your content with anyone.</li>
 <li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> It does connect to the internet, but not for your content: section "What the app sends" lists every item.</li>
@@ -122,12 +122,17 @@ footer a{color:var(--accent)}
 <td data-label="What it receives">The random per-install ID itself (a Firebase installation ID) and the app's Firebase project identifiers, so the services above can tell installations apart</td>
 <td data-label="Why">Needed by Crashlytics and Analytics</td>
 </tr>
+<tr>
+<td data-label="Third party">Google User Messaging Platform (UMP)</td>
+<td data-label="What it receives">At every app start, in every country: app information (such as the app version and language) and device information. Where a consent form is shown, also your answer</td>
+<td data-label="Why">To learn whether the consent form is needed where you are, to show it, and to respect your answer</td>
+</tr>
 </tbody>
 </table></div>
-<p>Your mood ratings, journal notes, trigger tags and session history never appear in any of these. The app uses no remote configuration service and sends no push messages: the Firebase Cloud Messaging library ships inside a shared notifications component but is switched off, so it registers no push token.</p>
+<p>Your mood ratings, journal notes, trigger tags and breathing pattern never appear in any of these. What Google Firebase does receive is that a session was completed or an entry was saved, and when. The app uses no remote configuration service and sends no push messages: the Firebase Cloud Messaging library ships inside a shared notifications component but is switched off, so it registers no push token.</p>
 <p>Crash reports and analytics are processed by Google on our behalf under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 <h2>Consent (EEA, UK and Switzerland)</h2>
-<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform, a Google library bundled with the app, which contacts Google to learn whether a form is needed where you are and to load it). Until you answer, the analytics events listed above wait on your phone and are not sent. If you agree, they are sent as described. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID. Whatever you answer, AnxietyBreath never allows ad personalization. You can change your answer at any time in <strong>Settings → Privacy options</strong> (the row appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
+<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform, a Google library bundled with the app, which contacts Google to learn whether a form is needed where you are and to load it). Until you answer, the analytics events listed above wait on your phone and are not sent. If you agree, they are sent as described. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID. The same applies if the check cannot be completed, for example because the form could not be loaded. Whatever you answer, AnxietyBreath never allows ad personalization. You can change your answer at any time in <strong>Settings → Privacy options</strong> (the row appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
 <h2>Advertising</h2>
 <p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission (<code>com.google.android.gms.permission.AD_ID</code>) and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
 <h2>Health</h2>

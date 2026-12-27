@@ -77,7 +77,7 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>PomoFocus — Privacy Policy</h1>
-<p class="meta">Last updated: 20 December 2026 (one non-personalized banner ad above the tab bar, served by Google AdMob; the advertising ID; consent first in the EEA, the UK and Switzerland)</p>
+<p class="meta">Last updated: 24 December 2026 (one non-personalized banner ad above the tab bar, served by Google AdMob; the advertising ID; consent first in the EEA, the UK and Switzerland)</p>
 <p>PomoFocus ("the app", "we") is a focus timer that keeps your session history on your device. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
@@ -112,7 +112,7 @@ footer a{color:var(--accent)}
 </tr>
 <tr>
 <td data-label="Third party">Google Firebase Analytics</td>
-<td data-label="What it receives">Event names (<code>app_open</code>, <code>focus_started</code>, <code>break_started</code>), with only the session length in minutes; plus what Firebase records automatically for every app: an app-instance ID that resets when you reinstall, device model, OS version, app version and an approximate country derived from your IP address</td>
+<td data-label="What it receives">Event names (<code>app_open</code>, <code>focus_started</code>, <code>break_started</code>), with the session length in minutes and, as for every event, the time it happened, so Firebase knows when a focus block or a break started and how long it was set for; plus what Firebase records automatically for every app: an app-instance ID that resets when you reinstall, device model, OS version, app version and an approximate country derived from your IP address</td>
 <td data-label="Why">So we can tell which features are used</td>
 </tr>
 <tr>
@@ -132,7 +132,7 @@ footer a{color:var(--accent)}
 </tr>
 <tr>
 <td data-label="Third party">Google User Messaging Platform</td>
-<td data-label="What it receives">Your consent answer, your device's advertising ID and IP address (to tell whether a consent form is needed where you are)</td>
+<td data-label="What it receives">At every app start, in every country: your device's advertising ID and IP address (to tell whether a consent form is needed where you are). Where a form is shown, also your consent answer</td>
 <td data-label="Why">To ask for and remember your consent in the EEA, the UK and Switzerland</td>
 </tr>
 </tbody>
@@ -145,7 +145,7 @@ footer a{color:var(--accent)}
 <li><strong>Google Play Billing and RevenueCat</strong> (purchase libraries): the app sells nothing, shows no purchase screen, starts no purchase and does not contact RevenueCat.</li>
 </ul>
 <h2>Consent (EEA, UK and Switzerland)</h2>
-<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform, a Google library bundled with the app, which contacts Google to learn whether a form is needed where you are and to load it). Until you answer, the analytics events listed above wait on your phone and are not sent, and no ad is requested. If you agree, they are sent as described and the banner ad can load. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID, and Google decides from your answer whether a limited ad may be shown. Whatever you answer, PomoFocus never allows ad personalization. You can change your answer at any time in <strong>Settings › Privacy options</strong>, under the Privacy policy link (the row appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
+<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform, a Google library bundled with the app, which contacts Google to learn whether a form is needed where you are and to load it). Until you answer, the analytics events listed above wait on your phone and are not sent, and no ad is requested. If you agree, they are sent as described and the banner ad can load. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID, and Google decides from your answer whether a limited ad may be shown. The same applies if the check cannot be completed, for example because the form could not be loaded. Whatever you answer, PomoFocus never allows ad personalization. You can change your answer at any time in <strong>Settings › Privacy options</strong>, under the Privacy policy link (the row appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
 <h2>Advertising</h2>
 <p>The app shows <strong>one small banner ad</strong> in its own row above the tab bar, served by Google AdMob (the Google Mobile Ads SDK). There are no full-screen or video ads, and no ad ever appears when a focus block or a break ends.</p>
 <ul>

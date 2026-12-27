@@ -77,12 +77,13 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>SkyCast — Privacy Policy</h1>
-<p class="meta">Last updated: 25 November 2026</p>
+<p class="meta">Last updated: 24 December 2026 (analytics only after consent in the EEA, the UK and Switzerland; Google User Messaging Platform named; Settings → Privacy options)</p>
 <p>SkyCast ("the app", "we") shows the current weather and a 5-day forecast for your location or for the cities you choose, in the app and in home-screen widgets. This policy says exactly what the app does and does not do with your data.</p>
 <h2>The short version</h2>
 <ul>
 <li><strong>To get the weather, your location (rounded to about 100 m) or the city you choose is sent to OpenWeather.</strong> City searches you type go to OpenWeather too.</li>
 <li><strong>The app sends crash reports and usage counts (see privacy policy) to Google Firebase, with a random per-install ID.</strong> Section "What the app sends" lists every service the app talks to.</li>
+<li><strong>In the EEA, the UK and Switzerland, analytics run only after your consent.</strong> You can change your answer at any time in Settings → Privacy options.</li>
 <li><strong>No account.</strong> No login, no email, no profile.</li>
 <li><strong>We never sell or rent your data</strong>, and we never share your saved cities with anyone.</li>
 <li><strong>No ads.</strong> The app shows no advertising and does not use the advertising ID.</li>
@@ -131,6 +132,11 @@ footer a{color:var(--accent)}
 <td data-label="Why">Needed by Crashlytics and Analytics</td>
 </tr>
 <tr>
+<td data-label="Third party">Google User Messaging Platform (UMP)</td>
+<td data-label="What it receives">At every app start, in every country: app information (such as the app version and language) and device information. Where a consent form is shown, also your answer</td>
+<td data-label="Why">To learn whether the consent form is needed where you are, to show it, and to respect your answer</td>
+</tr>
+<tr>
 <td data-label="Third party">Google Play Billing</td>
 <td data-label="What it receives">When the app starts, it asks Google Play whether an earlier purchase needs to be restored. This release sells nothing (see the terms of use)</td>
 <td data-label="Why">To restore a purchase</td>
@@ -148,6 +154,8 @@ footer a{color:var(--accent)}
 <li><strong>RevenueCat</strong>: the purchase library includes it, but this release talks to Google Play Billing directly and never contacts RevenueCat.</li>
 <li><strong>Google Firebase Remote Config</strong>: the app uses fixed built-in settings and does not contact the Remote Config service.</li>
 </ul>
+<h2>Consent (EEA, UK and Switzerland)</h2>
+<p>In the European Economic Area, the United Kingdom and Switzerland the app shows Google's consent form (the Google User Messaging Platform). Until you answer, the analytics events listed above wait on your phone and are not sent. If you agree, they are sent as described. If you do not agree, Firebase Analytics stores nothing and receives only cookieless signals without the per-install ID. Whatever you answer, SkyCast never allows ad personalization. You can change your answer at any time in <strong>Settings → Privacy options</strong> (the row appears only where the form applies). Crash reports (Crashlytics) are not covered by this choice: they are sent so we can fix crashes. Outside these regions no form is shown and analytics work as described above.</p>
 <h2>Advertising</h2>
 <p>The app shows <strong>no ads</strong>. An advertising library (Google AdMob, the Google Mobile Ads SDK) is bundled with the code but is switched off in this release: it is not started, no ad is requested and no ad is shown. The app's manifest removes the advertising-ID permission and the Android Ad Services permissions, and Firebase Analytics is configured not to collect the advertising ID or send ad-personalisation signals. If we ever turn ads on, we will update this policy and the Play Data safety form before the release that does it.</p>
 <h2>Children</h2>
