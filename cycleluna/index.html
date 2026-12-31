@@ -77,7 +77,7 @@ footer a{color:var(--accent)}
 <nav><a href="../">All apps</a></nav>
 <main>
 <h1>CycleLuna — Privacy Policy</h1>
-<p class="meta">Last updated: 24 December 2026 (analytics only after consent in the EEA, the UK and Switzerland; Google User Messaging Platform named; Settings -&gt; Privacy options)</p>
+<p class="meta">Last updated: 31 December 2026 (backup file you choose to save; analytics only after consent in the EEA, the UK and Switzerland; Google User Messaging Platform named; Settings -&gt; Privacy options)</p>
 <p>CycleLuna ("the app", "we") is built privacy-first: your cycle information is never uploaded to us or to anyone else. This policy says exactly what the app does and does not do with your data, including the parts that are less flattering.</p>
 <h2>The short version</h2>
 <ul>
@@ -95,6 +95,8 @@ footer a{color:var(--accent)}
 <li>Your forecast and your settings (including whether the period reminder is on and how many days before it comes).</li>
 </ul>
 <p>This data lives in local, app-private storage. Uninstalling the app permanently deletes it. We have no copy and cannot recover it. It is never uploaded, and the app has no cloud backup (Android's cloud backup is switched off for it). One thing does copy it: if you set up a new phone with Android's phone-to-phone transfer (cable or Wi-Fi, from your old phone), the cycle database moves along with your other apps' data, directly between your two devices - it does not pass through us. The app-lock key does not move with it.</p>
+<p>If you choose to save a backup, CycleLuna creates a file with your whole diary and its settings, encrypted with a password you choose, and saves it only in the place you pick, which can be a cloud folder run by another company; we never receive the file or the password, and if you lose the password, nobody, including us, can recover it or open the backup.</p>
+<p lang="he" dir="rtl">אם תבחרי לשמור גיבוי, CycleLuna תיצור קובץ עם כל היומן שלך וההגדרות שלו, מוצפן בסיסמה שתבחרי, ותשמור אותו רק במקום שתבחרי, שיכול להיות גם תיקיית ענן של חברה אחרת; הקובץ והסיסמה לא מגיעים אלינו, ואם הסיסמה תאבד, אף אחד, גם לא אנחנו, לא יוכל לשחזר אותה או לפתוח את הגיבוי.</p>
 <p><strong>How it is stored, precisely.</strong> Your cycle entries are kept in an ordinary <strong>plaintext SQLite database</strong> (<code>cycleluna.db</code>) inside the app's private storage directory. It is <strong>not encrypted at rest</strong> — the data is not cryptographically scrambled on disk. It is protected by Android's app sandbox, which keeps other apps out, and, if you turn it on, by the app lock (fingerprint / face / device PIN). The app lock gates the <strong>screen</strong>, not the file: it does not encrypt the database. Anyone who can read the device's storage — a rooted phone, an ADB backup, or someone holding your unlocked phone — could read your cycle history.</p>
 <p>We would rather be precise than reassuring. If encryption at rest is a requirement for you, this release does not provide it, and we will not claim otherwise.</p>
 <h2>What the app sends</h2>

@@ -81,7 +81,7 @@ function flush_para() {
         if (para ~ /^_.*_$/) {
             print "<p class=\"meta\">" inline(substr(para, 2, length(para) - 2)) "</p>"
         } else {
-            print "<p>" inline(para) "</p>"
+            print (para ~ /^(א|ב|ג|ד|ה|ו|ז|ח|ט|י|כ|ל|מ|נ|ס|ע|פ|צ|ק|ר|ש|ת)/ ? "<p lang=\"he\" dir=\"rtl\">" : "<p>") inline(para) "</p>"
         }
         para = ""
     }
